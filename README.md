@@ -1,16 +1,21 @@
-# Taha Utkan Özbay — Ocean View '86
+# Taha Utkan Özbay // CAZAR_OS
 
-Interactive 1986 **Vice City** hotel desk portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+Night City **Netrunner Cyberdeck OS** portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-## Features
+## Highlights
 
-- **Ocean View Room 3C Diorama:** Art-Deco window overlooking Ocean Beach, swaying palms, cruising coupe, interactive Venetian blinds, glowing neon sign, desk lamp, and multi-layer cursor parallax.
-- **1986 CRT TV & VHS Tapes:** Load color-coded VHS tapes (`Projects`, `Journey`, `Skills`, `About`, `Chronicles`, `Hotline`) into the `VICEVISION 86` deck.
-- **3-Station Procedural Synthwave Radio:** Click the boombox to cycle **WAVE 103**, **FLASH FM**, and **EMOTION 98.3** with animated equalizer bars and classic Vice City station banners.
-- **Vector Mode (`Tab`):** Reveals a glowing cyan/magenta computation graph linking every room artifact.
-- **CRT Autodiff Lab:** Interactive reverse-mode automatic differentiation oscilloscope inside **Projects → C++ Autodiff Engine**.
-- **Hidden Packages & Bonus Tape:** 14 discoverable room secrets, a hidden Room 3C keycard, a locked drawer, and a secret 3D-flip neon memory game.
-- **Quick CV:** Clean, light, printable one-page resume overlay.
+- **Rainy Neon Skyline (`CyberSkylineCanvas`):** Layered megacity towers, aerial traffic light trails, cursor-deflected neon rain, and a live **NETSCAN (`Tab`)** wireframe latent-graph overlay.
+- **7 Data Shards (Hotkeys `1`–`7`):**
+  1. `OVERVIEW` — Dossier, core spec bars, and interactive research interest decoder.
+  2. `PROJECTS` — Builds archive + live **Reverse-Mode Autodiff Lab** for the C++ autodiff engine.
+  3. `TIMELINE` — Neural Trace circuit map across milestones (CTF, TEKNOFEST, GTU, C++ Autodiff).
+  4. `ARSENAL` — Tabbed 10-segment cyberware stack bars.
+  5. `ACADEMY` — GTU Computer Engineering (`GPA 3.28 / 4.00`), honours & languages.
+  6. `COMMS` — Direct email copy, GitHub, LinkedIn, and mail uplink.
+  7. `BREACH` — Playable Cyberpunk 2077-style **Breach Protocol** 5×5 hex matrix unlocking 3 dossier daemons.
+- **Interactive Netrunner CLI (`` ` ``):** Real terminal drawer supporting `help`, `neofetch`, `whoami`, `open <shard>`, `autodiff`, `breach`, `scan`, `cv`, and easter eggs.
+- **Synth Audio Engine:** Zero-dependency Web Audio neon rain + ambient drone + cyberdeck SFX cues.
+- **Quick CV:** One-click printable recruiter-ready resume modal (`@media print`).
 
 ## Updating Content
 

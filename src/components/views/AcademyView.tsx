@@ -7,12 +7,13 @@ import { portfolio } from "@/data/portfolio";
 
 type EduTab = "education" | "honours" | "languages";
 
-export function EducationView() {
+export function AcademyView() {
   const [tab, setTab] = useState<EduTab>("education");
   const edu = portfolio.education[0];
 
   return (
     <div className="space-y-5">
+      {/* Tabs */}
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -31,17 +32,17 @@ export function EducationView() {
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+              className={`relative inline-flex items-center gap-1.5 border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                 active
-                  ? "border-[#2dd4bf] text-[#110622]"
-                  : "border-white/15 bg-white/5 text-slate-200 hover:border-[#2dd4bf]/60"
+                  ? "border-[#fcee0a] text-[#05070c]"
+                  : "border-white/15 bg-[#080d18]/90 text-slate-300 hover:border-[#00f0ff]/60 hover:text-[#00f0ff]"
               }`}
             >
               {active && (
                 <motion.span
-                  layoutId="viceEduTabBg"
+                  layoutId="academyTabBg"
                   transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                  className="absolute inset-0 rounded-[11px] bg-gradient-to-r from-[#2dd4bf] to-[#00f0ff]"
+                  className="cyber-clip-sm absolute inset-0 bg-[#fcee0a]"
                 />
               )}
               <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -54,46 +55,43 @@ export function EducationView() {
       <AnimatePresence mode="wait">
         {tab === "education" && edu && (
           <motion.div
-            key="edu-panel"
+            key="edu-tab"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             className="space-y-4"
           >
-            <div className="rounded-2xl border border-white/15 bg-[#120926]/85 p-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="cyber-clip border border-[#fcee0a]/35 bg-[#080d18]/92 p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2dd4bf]">
-                    {edu.period} · {edu.location}
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#00f0ff]">
+                    {edu.period} {"//"} {edu.location}
                   </p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
+                  <h3 className="mt-1 font-display text-2xl font-bold uppercase text-white">
                     {edu.degree}
                   </h3>
-                  <p className="text-sm font-medium text-slate-300">
-                    {edu.institution}
-                  </p>
+                  <p className="text-sm text-slate-300">{edu.institution}</p>
                 </div>
-                <div className="rounded-xl border border-[#ffd166]/45 bg-black/45 px-3.5 py-2 text-right">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                    Cumulative GPA
+
+                <div className="border border-[#fcee0a]/50 bg-[#fcee0a]/10 px-4 py-2 text-right font-mono">
+                  <p className="text-[10px] uppercase tracking-wider text-slate-300">
+                    CUMULATIVE GPA
                   </p>
-                  <p className="font-mono text-base font-bold text-[#ffd166]">
-                    {edu.gpa}
-                  </p>
-                  <p className="text-[10px] text-slate-300">{edu.ects}</p>
+                  <p className="text-xl font-bold text-[#fcee0a]">{edu.gpa}</p>
+                  <p className="text-[10px] text-[#00f0ff]">{edu.ects}</p>
                 </div>
               </div>
 
-              <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#2dd4bf]/35 bg-[#2dd4bf]/12 px-3 py-1.5 text-xs font-medium text-teal-100">
-                <Award className="h-4 w-4 text-[#2dd4bf]" />
+              <div className="mt-4 inline-flex items-center gap-2 border border-[#00f0ff]/40 bg-[#00f0ff]/10 px-3 py-1.5 font-mono text-xs text-[#00f0ff]">
+                <Award className="h-4 w-4 text-[#fcee0a]" />
                 <span>{edu.highlight}</span>
               </div>
             </div>
 
             <div className="grid gap-3 md:grid-cols-3">
-              <div className="rounded-2xl border border-white/12 bg-white/5 p-4">
-                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              <div className="border border-emerald-400/30 bg-[#080d18]/90 p-4">
+                <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>Completed</span>
                 </div>
@@ -101,7 +99,7 @@ export function EducationView() {
                   {edu.completedCoursework.map((c) => (
                     <span
                       key={c}
-                      className="rounded-lg border border-emerald-400/25 bg-emerald-500/12 px-2.5 py-1 text-xs text-emerald-100"
+                      className="border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] text-emerald-200"
                     >
                       {c}
                     </span>
@@ -109,8 +107,8 @@ export function EducationView() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/12 bg-white/5 p-4">
-                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#ffd166]">
+              <div className="border border-[#fcee0a]/30 bg-[#080d18]/90 p-4">
+                <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#fcee0a]">
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>In Progress (Fall 2026)</span>
                 </div>
@@ -118,7 +116,7 @@ export function EducationView() {
                   {edu.inProgressCoursework.map((c) => (
                     <span
                       key={c}
-                      className="rounded-lg border border-[#ffd166]/25 bg-[#ffd166]/12 px-2.5 py-1 text-xs text-amber-100"
+                      className="border border-[#fcee0a]/30 bg-[#fcee0a]/10 px-2.5 py-1 font-mono text-[11px] text-[#fcee0a]"
                     >
                       {c}
                     </span>
@@ -126,8 +124,8 @@ export function EducationView() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/12 bg-white/5 p-4">
-                <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-200">
+              <div className="border border-[#00f0ff]/30 bg-[#080d18]/90 p-4">
+                <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#00f0ff]">
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>Planned (Spring 2027)</span>
                 </div>
@@ -135,7 +133,7 @@ export function EducationView() {
                   {edu.plannedCoursework.map((c) => (
                     <span
                       key={c}
-                      className="rounded-lg border border-[#00f0ff]/25 bg-[#00f0ff]/10 px-2.5 py-1 text-xs text-cyan-100"
+                      className="border border-[#00f0ff]/30 bg-[#00f0ff]/10 px-2.5 py-1 font-mono text-[11px] text-cyan-200"
                     >
                       {c}
                     </span>
@@ -148,12 +146,12 @@ export function EducationView() {
 
         {tab === "honours" && (
           <motion.div
-            key="honours-panel"
+            key="honours-tab"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-            className="grid gap-3 md:grid-cols-2 lg:grid-cols-3"
+            transition={{ duration: 0.16 }}
+            className="grid gap-3 md:grid-cols-3"
           >
             {portfolio.honours.map((h, i) => (
               <motion.div
@@ -161,17 +159,17 @@ export function EducationView() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                className="flex flex-col rounded-2xl border border-white/15 bg-[#120926]/85 p-4"
+                className="cyber-clip-sm border border-[#fcee0a]/35 bg-[#080d18]/92 p-5"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ff4fd8]/20 text-[#ff4fd8]">
+                <div className="flex items-center justify-between">
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#fcee0a]/50 bg-[#fcee0a]/15 text-[#fcee0a]">
                     <Trophy className="h-4 w-4" />
                   </div>
-                  <span className="rounded-lg bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#ffd166]">
+                  <span className="font-mono text-[11px] font-bold text-[#00f0ff]">
                     {h.year}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-base font-bold text-white">
+                <h3 className="mt-3 font-display text-xl font-bold uppercase text-white">
                   {h.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
@@ -184,11 +182,11 @@ export function EducationView() {
 
         {tab === "languages" && (
           <motion.div
-            key="lang-panel"
+            key="lang-tab"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             className="grid gap-3 md:grid-cols-3"
           >
             {portfolio.languages.map((lang, i) => (
@@ -197,13 +195,13 @@ export function EducationView() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                className="rounded-2xl border border-white/15 bg-[#120926]/85 p-4"
+                className="cyber-clip-sm border border-[#00f0ff]/30 bg-[#080d18]/92 p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-white">
+                  <h3 className="font-display text-2xl font-bold uppercase text-white">
                     {lang.name}
                   </h3>
-                  <span className="rounded-lg bg-[#00f0ff]/18 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#00f0ff]">
+                  <span className="bg-[#00f0ff]/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#00f0ff]">
                     {lang.proficiency}
                   </span>
                 </div>

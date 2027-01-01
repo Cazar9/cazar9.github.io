@@ -1,5 +1,5 @@
-import { PortfolioApp } from "@/components/PortfolioApp";
+import { CyberDeckApp } from "@/components/CyberDeckApp";
 
 export default function Home() {
-  return <PortfolioApp />;
+  return <CyberDeckApp />;
 }

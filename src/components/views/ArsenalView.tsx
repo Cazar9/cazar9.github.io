@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
-export function SkillsView() {
+export function ArsenalView() {
   const [tabId, setTabId] = useState(portfolio.skillCategories[0]?.id ?? "");
   const category =
     portfolio.skillCategories.find((c) => c.id === tabId) ??
@@ -19,6 +19,7 @@ export function SkillsView() {
 
   return (
     <div className="space-y-5">
+      {/* Category tabs + AVG LV readout */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {portfolio.skillCategories.map((cat) => {
@@ -28,17 +29,17 @@ export function SkillsView() {
                 key={cat.id}
                 type="button"
                 onClick={() => setTabId(cat.id)}
-                className={`relative rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                className={`relative border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   active
-                    ? "border-[#ff4fd8] text-[#110622]"
-                    : "border-white/15 bg-white/5 text-slate-200 hover:border-[#00f0ff]/60 hover:text-[#00f0ff]"
+                    ? "border-[#fcee0a] text-[#05070c]"
+                    : "border-white/15 bg-[#080d18]/90 text-slate-300 hover:border-[#00f0ff]/60 hover:text-[#00f0ff]"
                 }`}
               >
                 {active && (
                   <motion.span
-                    layoutId="viceSkillTabBg"
+                    layoutId="arsenalTabBg"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 rounded-[11px] bg-gradient-to-r from-[#ff4fd8] to-[#00f0ff]"
+                    className="cyber-clip-sm absolute inset-0 bg-[#fcee0a]"
                   />
                 )}
                 <span className="relative z-10">{cat.label}</span>
@@ -47,37 +48,37 @@ export function SkillsView() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[#ffd166]/45 bg-black/45 px-3 py-1.5 font-mono text-xs">
-          <span className="text-slate-400">AVG. LV</span>
-          <span className="font-bold text-[#ffd166]">{avgLevel}</span>
+        <div className="border border-[#00f0ff]/45 bg-[#00f0ff]/10 px-3 py-1.5 font-mono text-xs font-bold text-[#00f0ff]">
+          AVG.LV <span className="text-[#fcee0a]">{avgLevel}</span> / 10
         </div>
       </div>
 
+      {/* 10-segment cyberware mastery bars */}
       <AnimatePresence mode="wait">
         <motion.div
           key={category.id}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.16 }}
           className="grid gap-3 md:grid-cols-2"
         >
           {category.skills.map((skill, sIdx) => (
             <div
               key={skill.name}
-              className="rounded-2xl border border-white/15 bg-[#120926]/85 p-4"
+              className="cyber-clip-sm border border-[#00f0ff]/25 bg-[#080d18]/92 p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-white">
+                <h3 className="font-display text-xl font-bold uppercase tracking-wide text-white">
                   {skill.name}
                 </h3>
-                <span className="font-mono text-xs font-semibold text-[#00f0ff]">
+                <span className="font-mono text-xs font-bold text-[#fcee0a]">
                   LV {skill.level}/10
                 </span>
               </div>
 
               {skill.note && (
-                <p className="mt-0.5 text-xs text-slate-300/85">{skill.note}</p>
+                <p className="mt-0.5 text-xs text-slate-400">{skill.note}</p>
               )}
 
               <div
@@ -86,22 +87,22 @@ export function SkillsView() {
               >
                 {Array.from({ length: 10 }).map((_, i) => {
                   const filled = i < skill.level;
+                  const high = i >= 7;
                   return (
                     <motion.span
                       key={i}
-                      initial={{ scaleY: 0.3, opacity: filled ? 0.25 : 0.7 }}
+                      initial={{ scaleY: 0.25, opacity: 0.2 }}
                       animate={{ scaleY: 1, opacity: 1 }}
                       transition={{
-                        delay: sIdx * 0.04 + i * 0.028,
-                        duration: 0.22,
-                        ease: "easeOut",
+                        delay: sIdx * 0.04 + i * 0.025,
+                        duration: 0.2,
                       }}
-                      className={`h-3 flex-1 rounded-sm origin-bottom ${
+                      className={`h-3 flex-1 origin-bottom border ${
                         filled
-                          ? i < 5
-                            ? "bg-gradient-to-b from-[#ff77e5] to-[#ff4fd8] shadow-[0_0_8px_rgba(255,79,216,0.45)]"
-                            : "bg-gradient-to-b from-[#67e8f9] to-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.4)]"
-                          : "bg-white/10"
+                          ? high
+                            ? "border-[#fcee0a] bg-[#fcee0a] shadow-[0_0_8px_rgba(252,238,10,0.45)]"
+                            : "border-[#00f0ff] bg-[#00f0ff]/85"
+                          : "border-white/10 bg-white/[0.04]"
                       }`}
                     />
                   );

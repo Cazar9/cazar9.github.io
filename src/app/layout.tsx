@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Yellowtail, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Rajdhani, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const yellowtail = Yellowtail({
-  variable: "--font-yellowtail",
+const rajdhani = Rajdhani({
+  variable: "--font-rajdhani",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["500", "600", "700"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -27,13 +21,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Taha Utkan Özbay — Ocean View '86",
+  title: "Taha Utkan Özbay // CAZAR_OS — Netrunner Portfolio",
   description:
-    "Interactive 1986 Vice City Ocean View hotel desk portfolio of Taha Utkan Özbay — Computer Engineering student at Gebze Technical University exploring ML systems, C++ autodiff, representation learning, and world models.",
+    "Night City Cyberdeck OS portfolio of Taha Utkan Özbay — Computer Engineering student at Gebze Technical University building ML systems, C++ autodiff from scratch, representation learning, and world models (JEPA).",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#120726",
+  themeColor: "#05070c",
 };
 
 export default function RootLayout({
@@ -44,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${yellowtail.variable} ${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
+      className={`${rajdhani.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full bg-[#110622] text-[#fff6fb] font-sans overflow-x-hidden selection:bg-[#ff4fd8]/35 selection:text-white">
+      <body className="min-h-full bg-[#05070c] text-[#f1f5f9] font-sans overflow-x-hidden selection:bg-[#fcee0a] selection:text-[#05070c]">
         {children}
       </body>
     </html>

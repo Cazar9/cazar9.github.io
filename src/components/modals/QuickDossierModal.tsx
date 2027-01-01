@@ -37,91 +37,81 @@ export function QuickDossierModal({ onClose }: QuickDossierModalProps) {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Quick Dossier — Resume Overview"
+      aria-label="Quick CV — Resume Overview"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="print-dossier-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/74 p-3 backdrop-blur-sm sm:p-6"
+      transition={{ duration: 0.18 }}
+      className="print-dossier-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 22, scale: 0.96 }}
+        initial={{ opacity: 0, y: 20, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        className="print-dossier-card flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-slate-700 bg-[#f8f5ef] text-slate-900 shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
+        exit={{ opacity: 0, y: 14, scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 280, damping: 28 }}
+        className="print-dossier-card cyber-clip flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border border-[#fcee0a]/60 bg-white text-slate-900 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
       >
-        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-[#141824] px-5 py-3 text-slate-100">
+        {/* Night City toolbar (hidden when printing) */}
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#00f0ff]/30 bg-[#05070c] px-5 py-3 text-slate-100">
           <div>
-            <p className="font-display text-sm font-bold tracking-wide text-[#ff9ce9]">
-              Quick CV · One-Page Dossier
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#fcee0a]">
+              QUICK_DOSSIER // PRINTABLE CV
             </p>
             <p className="text-[11px] text-slate-400">
-              Clean recruiter-friendly summary & print view
+              Clean recruiter-ready one-page resume
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {portfolio.identity.cvUrl ? (
-              <a
-                href={portfolio.identity.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-semibold text-[#18161a] transition hover:bg-amber-300"
-              >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Download PDF</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-1.5 text-xs font-semibold text-[#18161a] transition hover:bg-amber-300 cursor-pointer"
-              >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Print / Save PDF</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="cyber-clip-sm inline-flex items-center gap-1.5 bg-[#fcee0a] px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-[#05070c] transition hover:bg-white cursor-pointer"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Print / Save PDF</span>
+            </button>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close Quick Dossier"
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-100 transition hover:bg-white/20 cursor-pointer"
+              aria-label="Close Quick CV"
+              className="flex h-8 w-8 items-center justify-center border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#00f0ff] hover:text-[#00f0ff] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="custom-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-9 sm:py-7">
+        {/* Crisp white CV sheet */}
+        <div className="cyber-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-9 sm:py-7">
           <div className="border-b-2 border-slate-900 pb-4">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+            <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-slate-950">
               {portfolio.identity.name}
             </h1>
-            <p className="mt-1 text-sm font-medium text-slate-700">
+            <p className="mt-0.5 text-sm font-medium text-slate-700">
               {portfolio.identity.shortRole}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-amber-700" />
+                <MapPin className="h-3.5 w-3.5 text-slate-600" />
                 {portfolio.identity.location}
               </span>
               <a
                 href={`mailto:${portfolio.identity.email}`}
-                className="inline-flex items-center gap-1 underline decoration-amber-600/60 hover:text-amber-800"
+                className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
               >
-                <Mail className="h-3.5 w-3.5 text-amber-700" />
+                <Mail className="h-3.5 w-3.5 text-slate-600" />
                 {portfolio.identity.email}
               </a>
               <a
                 href={portfolio.identity.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 underline decoration-amber-600/60 hover:text-amber-800"
+                className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
               >
-                <LinkedinIcon className="h-3.5 w-3.5 text-amber-700" />
+                <LinkedinIcon className="h-3.5 w-3.5 text-slate-600" />
                 linkedin.com/in/taha-utkan-ozbay
               </a>
               {portfolio.identity.github && (
@@ -129,9 +119,9 @@ export function QuickDossierModal({ onClose }: QuickDossierModalProps) {
                   href={portfolio.identity.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 underline decoration-amber-600/60 hover:text-amber-800"
+                  className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
                 >
-                  <Code2 className="h-3.5 w-3.5 text-amber-700" />
+                  <Code2 className="h-3.5 w-3.5 text-slate-600" />
                   {portfolio.identity.github.replace(/^https?:\/\//, "")}
                 </a>
               )}
@@ -196,7 +186,7 @@ export function QuickDossierModal({ onClose }: QuickDossierModalProps) {
                       {p.timeframe}
                     </span>
                   </div>
-                  <p className="text-xs font-medium text-amber-900">{p.role}</p>
+                  <p className="text-xs font-medium text-slate-700">{p.role}</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-slate-800">
                     {p.highlights.map((h, idx) => (
                       <li key={idx}>{h}</li>

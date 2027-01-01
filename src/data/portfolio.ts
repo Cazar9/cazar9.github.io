@@ -1,32 +1,24 @@
-export type SectionId =
+export type ShardId =
+  | "overview"
   | "projects"
-  | "journey"
-  | "skills"
-  | "about"
-  | "education"
-  | "contact"
-  | "memory";
+  | "timeline"
+  | "arsenal"
+  | "academy"
+  | "comms"
+  | "breach";
 
-export type SecretId =
-  | "tape_projects"
-  | "tape_journey"
-  | "tape_skills"
-  | "tape_about"
-  | "tape_education"
-  | "tape_contact"
-  | "radio_tune"
-  | "sky_cycle"
-  | "blinds_toggle"
-  | "neon_sign"
-  | "desk_lamp"
-  | "unlock_drawer"
-  | "secret_tape"
-  | "autodiff_lab";
-
-export type RadioStationId = "off" | "wave" | "flash" | "emotion";
+export interface ShardMeta {
+  id: ShardId;
+  code: string;
+  title: string;
+  subtitle: string;
+  accent: "yellow" | "cyan" | "coral";
+  hotkey: string;
+}
 
 export interface ProjectItem {
   id: string;
+  code: string;
   title: string;
   timeframe: string;
   role: string;
@@ -36,7 +28,7 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  emblem: "cpu" | "vision" | "nlp" | "spark";
+  emblem: "core" | "vision" | "nlp" | "module";
 }
 
 export interface JourneyNode {
@@ -88,29 +80,17 @@ export interface LanguageItem {
   detail: string;
 }
 
-export interface HobbyCard {
+export interface BreachDaemon {
   id: string;
-  label: string;
-  description: string;
-  icon:
-    | "gamepad"
-    | "cpu"
-    | "key"
-    | "orbit"
-    | "sun"
-    | "compass"
-    | "terminal"
-    | "music";
-}
-
-export interface SecretDefinition {
-  id: SecretId;
+  code: string;
   title: string;
-  hint: string;
+  reward: string;
+  sequence: string[];
 }
 
 export interface PortfolioData {
   identity: {
+    handle: string;
     name: string;
     shortRole: string;
     location: string;
@@ -127,7 +107,6 @@ export interface PortfolioData {
     researchInterests: string[];
     researchNotes: Record<string, string>;
     stats: { label: string; value: number }[];
-    storyPages: { speaker: string; text: string }[];
   };
   projects: ProjectItem[];
   journey: JourneyNode[];
@@ -135,16 +114,75 @@ export interface PortfolioData {
   education: EducationItem[];
   honours: HonourItem[];
   languages: LanguageItem[];
-  hobbies: HobbyCard[];
-  secrets: SecretDefinition[];
+  breachDaemons: BreachDaemon[];
 }
 
+export const SHARDS: ShardMeta[] = [
+  {
+    id: "overview",
+    code: "SHARD_01",
+    title: "OVERVIEW",
+    subtitle: "Dossier & Research Focus",
+    accent: "yellow",
+    hotkey: "1",
+  },
+  {
+    id: "projects",
+    code: "SHARD_02",
+    title: "PROJECTS",
+    subtitle: "Builds & Autodiff Lab",
+    accent: "cyan",
+    hotkey: "2",
+  },
+  {
+    id: "timeline",
+    code: "SHARD_03",
+    title: "TIMELINE",
+    subtitle: "Neural Trace Milestones",
+    accent: "yellow",
+    hotkey: "3",
+  },
+  {
+    id: "arsenal",
+    code: "SHARD_04",
+    title: "ARSENAL",
+    subtitle: "Languages, ML & Tools",
+    accent: "cyan",
+    hotkey: "4",
+  },
+  {
+    id: "academy",
+    code: "SHARD_05",
+    title: "ACADEMY",
+    subtitle: "GTU, Honours & Languages",
+    accent: "yellow",
+    hotkey: "5",
+  },
+  {
+    id: "comms",
+    code: "SHARD_06",
+    title: "COMMS",
+    subtitle: "Direct Uplink & Links",
+    accent: "cyan",
+    hotkey: "6",
+  },
+  {
+    id: "breach",
+    code: "SHARD_07",
+    title: "BREACH",
+    subtitle: "Hex Matrix Protocol",
+    accent: "coral",
+    hotkey: "7",
+  },
+];
+
 /**
- * Single source of truth for the Ocean View '86 portfolio
- * and the printable Quick CV view.
+ * Single source of truth for both CAZAR_OS Data Shards
+ * and the printable recruiter-friendly Quick Dossier (CV).
  */
 export const portfolio: PortfolioData = {
   identity: {
+    handle: "CAZAR_OS // v2.077",
     name: "Taha Utkan Özbay",
     shortRole: "Computer Engineering @ GTU · ML & Systems",
     location: "Istanbul, Türkiye",
@@ -157,7 +195,7 @@ export const portfolio: PortfolioData = {
   },
 
   about: {
-    classTitle: "ML & Systems Builder",
+    classTitle: "ML_SYSTEMS // NETRUNNER",
     university: "Gebze Technical University (Year 2)",
     summary:
       "Second-year Computer Engineering student at Gebze Technical University (100% English instruction). Research interests: mathematical foundations of intelligence, representation learning, mechanistic interpretability, world models and joint-embedding predictive architectures (JEPA), computer vision and natural language processing.",
@@ -175,13 +213,13 @@ export const portfolio: PortfolioData = {
       "Representation Learning":
         "Exploring how networks compress raw high-dimensional inputs into clean, structured latent spaces that capture real-world invariants.",
       "Mechanistic Interpretability":
-        "Opening the black box—tracing circuits, features, and gradient flows to explain what models actually compute internally.",
+        "Opening the black box — tracing circuits, features, and gradient flows to explain what models actually compute internally.",
       "World Models & JEPA":
-        "Fascinated by joint-embedding predictive architectures that predict abstract future states in latent space instead of pixel-by-pixel noise.",
+        "Focused on joint-embedding predictive architectures that predict abstract future states in latent space instead of pixel-level noise.",
       "Computer Vision":
         "Built medical imaging pipelines for mammography lesion detection, reaching TEKNOFEST AI in Healthcare national finals.",
       "Natural Language Processing":
-        "Explored morphologically rich Turkish NLP systems, reaching the national finals of the TEKNOFEST Turkish NLP Competition.",
+        "Designed and evaluated NLP models tailored to Turkish morphological structure for the TEKNOFEST Turkish NLP Competition finals.",
     },
     stats: [
       { label: "Systems & C++", value: 88 },
@@ -189,40 +227,28 @@ export const portfolio: PortfolioData = {
       { label: "Problem Solving", value: 92 },
       { label: "Curiosity", value: 96 },
     ],
-    storyPages: [
-      {
-        speaker: "TAHA · ROOM 3C",
-        text: "Welcome to Ocean View '86. I'm a second-year Computer Engineering student at Gebze Technical University, studying in English and obsessed with how intelligent systems actually work beneath the surface.",
-      },
-      {
-        speaker: "TAHA · ROOM 3C",
-        text: "Before reaching for massive frameworks, I like building the core engine myself—right now I'm writing a reverse-mode automatic differentiation engine and neural network library from scratch in modern C++.",
-      },
-      {
-        speaker: "TAHA · ROOM 3C",
-        text: "Long term, my dial is tuned to the mathematical foundations of intelligence: representation learning, mechanistic interpretability, and world models powered by JEPA architectures.",
-      },
-    ],
   },
 
   projects: [
     {
       id: "cpp-autodiff",
+      code: "PRJ_01",
       title: "C++ Automatic Differentiation Engine & Neural Network Framework",
       timeframe: "2026 – Current",
       role: "Independent Project",
       summary:
-        "A scalar and tensor reverse-mode automatic differentiation engine paired with a multi-layer perceptron built from scratch in modern C++—with zero external ML libraries.",
+        "A scalar and tensor reverse-mode automatic differentiation engine paired with a multi-layer perceptron built from scratch in modern C++ — with zero external ML libraries.",
       highlights: [
         "Implemented a scalar/tensor reverse-mode automatic differentiation engine and a multi-layer perceptron from scratch in modern C++, without external ML libraries.",
         "Built dynamic computation-graph tracking, backpropagation kernels, and gradient-based optimizers to study the low-level mechanics of neural network training.",
       ],
       tags: ["C++", "Autodiff", "Backprop", "Systems", "From Scratch"],
       featured: true,
-      emblem: "cpu",
+      emblem: "core",
     },
     {
       id: "mammography-cv",
+      code: "PRJ_02",
       title: "Medical Imaging Computer Vision Pipeline (Mammography Detection)",
       timeframe: "2024",
       role: "Team Lead / ML Developer · TEKNOFEST National Finalist",
@@ -237,6 +263,7 @@ export const portfolio: PortfolioData = {
     },
     {
       id: "turkish-nlp",
+      code: "PRJ_03",
       title: "Turkish Natural Language Processing System",
       timeframe: "2024",
       role: "ML Developer · TEKNOFEST National Finalist",
@@ -314,7 +341,7 @@ export const portfolio: PortfolioData = {
       organization: "Gebze Technical University · 100% English",
       role: "Undergraduate Student",
       summary:
-        "Began full English-medium Computer Engineering studies (exempt from prep year), earning top marks in Computer Programming and jumping into Kaggle datathons.",
+        "Began full English-medium Computer Engineering studies (exempt from prep year), earning top marks in Computer Programming and competing in Kaggle datathons.",
       highlights: [
         "Cumulative GPA: 3.28 / 4.00 with 60 ECTS completed.",
         "Top grade (AA) in Computer Programming and its laboratory.",
@@ -365,8 +392,8 @@ export const portfolio: PortfolioData = {
       id: "tools",
       label: "Tools & Env",
       skills: [
-        { name: "Git", level: 8, note: "Version control & team collaboration" },
-        { name: "Linux (WSL/Ubuntu)", level: 8, note: "Daily dev & terminal environment" },
+        { name: "Git", level: 8, note: "Version control & collaboration" },
+        { name: "Linux (WSL/Ubuntu)", level: 8, note: "Daily keyboard-first dev OS" },
         { name: "LaTeX", level: 8, note: "Technical notes, reports & CVs" },
         { name: "CTF Tooling", level: 8, note: "picoCTF, MetaCTF & security puzzles" },
       ],
@@ -454,248 +481,27 @@ export const portfolio: PortfolioData = {
     },
   ],
 
-  hobbies: [
+  breachDaemons: [
     {
-      id: "retro-ui",
-      label: "Interactive Worlds & Retro UI",
-      description: "Neon CRT glow, tactile VHS decks, and playful interfaces.",
-      icon: "gamepad",
+      id: "d1",
+      code: "DAEMON_01",
+      title: "FROM_SCRATCH_CORE",
+      reward: "Reverse-mode autodiff & MLPs engineered in pure modern C++ without ML frameworks.",
+      sequence: ["1C", "55"],
     },
     {
-      id: "from-scratch",
-      label: "Building From Scratch",
-      description: "Writing autodiff and networks in C++ to feel every gear turn.",
-      icon: "cpu",
+      id: "d2",
+      code: "DAEMON_02",
+      title: "CTF_TEAM_CAPTAIN",
+      reward: "2× National High School Cybersecurity Finalist leading picoCTF & MetaCTF squads.",
+      sequence: ["BD", "E9", "7A"],
     },
     {
-      id: "ctf",
-      label: "CTF & Puzzles",
-      description: "Dissecting tricky problems and leading team hunts.",
-      icon: "key",
-    },
-    {
-      id: "world-models",
-      label: "AI World Models",
-      description: "Reading about JEPA, representations, and how minds generalize.",
-      icon: "orbit",
-    },
-    {
-      id: "miami-dusk",
-      label: "Late-Night Coding",
-      description: "Synthwave playlists, neon glow, and deep focus sessions.",
-      icon: "sun",
-    },
-    {
-      id: "math",
-      label: "Mathematics & Proofs",
-      description: "Finding clarity in the formal foundations beneath intelligence.",
-      icon: "compass",
-    },
-    {
-      id: "linux",
-      label: "Linux & Terminals",
-      description: "Fast keyboard-first workflows in Ubuntu/WSL.",
-      icon: "terminal",
-    },
-    {
-      id: "synthwave",
-      label: "80s Synth & Soundtracks",
-      description: "Analog arpeggios, electric pianos, and Wave 103 vibes.",
-      icon: "music",
+      id: "d3",
+      code: "DAEMON_03",
+      title: "JEPA_WORLD_MODELS",
+      reward: "Exploring latent predictive architectures, representations & mechanistic interpretability.",
+      sequence: ["55", "FF", "1C"],
     },
   ],
-
-  secrets: [
-    {
-      id: "tape_projects",
-      title: "Tape 01: Projects",
-      hint: "Insert the magenta PROJECTS VHS tape from the top wall shelf.",
-    },
-    {
-      id: "tape_journey",
-      title: "Tape 02: Journey",
-      hint: "Insert the cyan JOURNEY VHS tape from the top wall shelf.",
-    },
-    {
-      id: "tape_skills",
-      title: "Tape 03: Skills",
-      hint: "Insert the tangerine SKILLS VHS tape from the wall shelf.",
-    },
-    {
-      id: "tape_about",
-      title: "Tape 04: About Me",
-      hint: "Insert the violet ABOUT VHS tape from the wall shelf.",
-    },
-    {
-      id: "tape_education",
-      title: "Tape 05: Chronicles",
-      hint: "Load the teal CHRONICLES tape from the desk rack.",
-    },
-    {
-      id: "tape_contact",
-      title: "Tape 06: Hotline",
-      hint: "Load the gold HOTLINE tape from the desk rack.",
-    },
-    {
-      id: "radio_tune",
-      title: "Tune Vice FM",
-      hint: "Click the silver boombox on the left side of the desk.",
-    },
-    {
-      id: "sky_cycle",
-      title: "Ocean Drive Skyline",
-      hint: "Click the sunset sky through the hotel window to shift the hour.",
-    },
-    {
-      id: "blinds_toggle",
-      title: "Tilt the Venetian Blinds",
-      hint: "Pull the blind cord beside the Ocean Beach window.",
-    },
-    {
-      id: "neon_sign",
-      title: "Flip the Ocean View Neon",
-      hint: "Click the glowing Ocean View '86 neon sign on the wall.",
-    },
-    {
-      id: "desk_lamp",
-      title: "Art-Deco Desk Lamp",
-      hint: "Click the glowing desk lamp on the right.",
-    },
-    {
-      id: "unlock_drawer",
-      title: "Unlock Room 3C Drawer",
-      hint: "Grab the hidden pink 3C keycard by the palm pot, then open the right drawer.",
-    },
-    {
-      id: "secret_tape",
-      title: "The Gold Bonus Tape",
-      hint: "Open the sparkling left desk drawer to find a hidden 3D memory game.",
-    },
-    {
-      id: "autodiff_lab",
-      title: "CRT Autodiff Oscilloscope",
-      hint: "Open Tape 01 (Projects) → C++ Autodiff Engine → CRT Autodiff Lab and run a pass.",
-    },
-  ],
-};
-
-export const RADIO_STATIONS: Record<
-  RadioStationId,
-  { name: string; freq: string; vibe: string; color: string }
-> = {
-  off: {
-    name: "RADIO OFF",
-    freq: "--.-",
-    vibe: "Silent Ocean Breeze",
-    color: "#94a3b8",
-  },
-  wave: {
-    name: "WAVE 103",
-    freq: "103.1 FM",
-    vibe: "New Wave Arpeggios",
-    color: "#00f0ff",
-  },
-  flash: {
-    name: "FLASH FM",
-    freq: "96.5 FM",
-    vibe: "80s Neon Pulse",
-    color: "#ff4fd8",
-  },
-  emotion: {
-    name: "EMOTION 98.3",
-    freq: "98.3 FM",
-    vibe: "Midnight Slow Synth",
-    color: "#ffd166",
-  },
-};
-
-export const SECTION_ORDER: SectionId[] = [
-  "projects",
-  "journey",
-  "skills",
-  "about",
-  "education",
-  "contact",
-];
-
-export const TAPE_META: Record<
-  SectionId,
-  {
-    tape: string;
-    title: string;
-    label: string;
-    subtitle: string;
-    color: string;
-    secretId: SecretId;
-  }
-> = {
-  projects: {
-    tape: "01",
-    title: "Projects",
-    label: "PROJECTS",
-    subtitle: "Systems & ML builds forged from scratch",
-    color: "#ff4fd8",
-    secretId: "tape_projects",
-  },
-  journey: {
-    tape: "02",
-    title: "Journey",
-    label: "JOURNEY",
-    subtitle: "Vice City route map & milestones",
-    color: "#00f0ff",
-    secretId: "tape_journey",
-  },
-  skills: {
-    tape: "03",
-    title: "Skills",
-    label: "SKILLS",
-    subtitle: "Stats across languages, ML, tools & research",
-    color: "#ff8c42",
-    secretId: "tape_skills",
-  },
-  about: {
-    tape: "04",
-    title: "About",
-    label: "ABOUT ME",
-    subtitle: "Player profile, bio & research focus",
-    color: "#c084fc",
-    secretId: "tape_about",
-  },
-  education: {
-    tape: "05",
-    title: "Education",
-    label: "CHRONICLES",
-    subtitle: "GTU degree, coursework, honours & languages",
-    color: "#2dd4bf",
-    secretId: "tape_education",
-  },
-  contact: {
-    tape: "06",
-    title: "Contact",
-    label: "HOTLINE",
-    subtitle: "Email, LinkedIn & GitHub pager",
-    color: "#ffd166",
-    secretId: "tape_contact",
-  },
-  memory: {
-    tape: "GOLD",
-    title: "Bonus Tape",
-    label: "NEON MATCH",
-    subtitle: "Secret 1986 memory deck — pair 8 synth cards",
-    color: "#facc15",
-    secretId: "secret_tape",
-  },
-};
-
-export const TAPE_FOCUS: Record<
-  SectionId,
-  { x: number; y: number; scale: number }
-> = {
-  projects: { x: 720, y: 465, scale: 1.38 },
-  journey: { x: 720, y: 465, scale: 1.38 },
-  skills: { x: 720, y: 465, scale: 1.38 },
-  about: { x: 720, y: 465, scale: 1.38 },
-  education: { x: 720, y: 465, scale: 1.38 },
-  contact: { x: 720, y: 465, scale: 1.38 },
-  memory: { x: 720, y: 465, scale: 1.42 },
 };
