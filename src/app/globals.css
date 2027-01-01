@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  --color-twilight: #0b101d;
+  --color-twilight-mid: #161f35;
+  --color-iron: #2b2d36;
+  --color-iron-dark: #18161a;
+  --color-parchment: #f3ead8;
+  --color-parchment-deep: #e4d5b7;
+  --color-ink: #1d1917;
+  --color-amber-fire: #f59e0b;
+  --color-ember: #fb923c;
+  --color-elf: #67e8f9;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Subtle paper grain & lined notebook helpers */
+.parchment-panel {
+  background-color: #f3ead8;
+  background-image:
+    radial-gradient(rgba(120, 92, 56, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 252, 244, 0.55) 0%, rgba(226, 209, 176, 0.45) 100%);
+  background-size: 18px 18px, 100% 100%;
+  color: #1d1917;
+}
+
+.notebook-paper {
+  background-color: #f6efe0;
+  background-image:
+    linear-gradient(90deg, transparent 42px, rgba(180, 120, 90, 0.25) 42px, rgba(180, 120, 90, 0.25) 44px, transparent 44px),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(95, 114, 145, 0.18) 31px,
+      rgba(95, 114, 145, 0.18) 32px
+    );
+  color: #1f1b18;
+}
+
+/* Wrought-iron inked border effect */
+.iron-bezel {
+  background: linear-gradient(145deg, #252730 0%, #16181f 55%, #121319 100%);
+  border: 2px solid #454958;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 240, 210, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Hand-inked camp animations */
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 0.96; }
+  25% { transform: scaleY(1.07) scaleX(0.96) translateY(-2px); opacity: 1; }
+  50% { transform: scaleY(0.95) scaleX(1.04) translateY(1px); opacity: 0.9; }
+  75% { transform: scaleY(1.09) scaleX(0.97) translateY(-3px); opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.04); }
+}
+
+@keyframes puckFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.72); }
+}
+
+@keyframes bannerSway {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  50% { transform: skewX(2.5deg) rotate(1.1deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes chestRattle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px) rotate(-1.5deg); }
+  40% { transform: translateX(3px) rotate(1.5deg); }
+  60% { transform: translateX(-2px) rotate(-1deg); }
+  80% { transform: translateX(2px) rotate(1deg); }
+}
+
+@keyframes hintBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes astralRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes capeBillow {
+  0%, 100% { transform: skewX(0deg) scaleX(1); }
+  50% { transform: skewX(-2.2deg) scaleX(1.03); }
+}
+
+@keyframes valleyTwinkle {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes hawkHead {
+  0%, 76%, 100% { transform: rotate(0deg); }
+  82%, 90% { transform: rotate(9deg); }
+}
+
+.anim-flicker {
+  animation: flicker 1.35s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-flicker-fast {
+  animation: flicker 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-glow {
+  animation: glowPulse 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-puck {
+  animation: puckFloat 3.4s ease-in-out infinite;
+}
+
+.anim-wing {
+  animation: wingFlutter 0.24s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-banner {
+  animation: bannerSway 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.anim-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-cape {
+  animation: capeBillow 5.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top right;
+}
+
+.anim-valley-fire {
+  animation: valleyTwinkle 3.8s ease-in-out infinite;
+}
+
+.anim-hawk-head {
+  animation: hawkHead 7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+/* 3D card flip helpers for Astral Memory */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.anim-modal {
+  animation: modalRise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rattle {
+  animation: chestRattle 0.42s ease-in-out;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-hint {
+  animation: hintBob 2.2s ease-in-out infinite;
+}
+
+.anim-astral-spin {
+  animation: astralRing 24s linear infinite;
+}
+
+/* Interactive camp prop hover glow */
+.camp-prop {
+  cursor: pointer;
+  transition: filter 0.22s ease, transform 0.22s ease;
+  outline: none;
+}
+
+.camp-prop:hover,
+.camp-prop:focus-visible {
+  filter: drop-shadow(0 0 11px rgba(251, 191, 36, 0.72));
+}
+
+.camp-prop-elf:hover,
+.camp-prop-elf:focus-visible {
+  filter: drop-shadow(0 0 12px rgba(103, 232, 249, 0.85));
+}
+
+/* Custom subtle scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(24, 22, 26, 0.12);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(75, 63, 47, 0.42);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 63, 47, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-flicker,
+  .anim-flicker-fast,
+  .anim-glow,
+  .anim-puck,
+  .anim-wing,
+  .anim-banner,
+  .anim-twinkle,
+  .anim-hint,
+  .anim-astral-spin {
+    animation: none !important;
+  }
+}
+
+/* Clean CV printing for Quick Dossier */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-dossier-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-dossier-card {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
