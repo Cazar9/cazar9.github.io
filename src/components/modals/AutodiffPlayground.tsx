@@ -169,58 +169,60 @@ export function AutodiffPlayground({
           ))}
 
           {nodes.map((n) => (
-            <motion.g
-              key={n.id}
-              transform={`translate(${n.cx}, ${n.cy})`}
-              animate={{ scale: phase === "idle" ? 1 : 1.03 }}
-              transition={{ duration: 0.25 }}
-            >
-              <rect
-                x="-34"
-                y="-28"
-                width="68"
-                height="56"
-                rx="11"
-                fill="#180c2f"
-                stroke={
-                  phase === "backward"
-                    ? "#00f0ff"
-                    : phase === "forward"
-                      ? "#ff4fd8"
-                      : "#6b548f"
-                }
-                strokeWidth="1.8"
-              />
-              <text
-                y="-12"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize="9.5"
-                fill="#e2e8f0"
-                fontWeight="600"
+            <g key={n.id} transform={`translate(${n.cx}, ${n.cy})`}>
+              <motion.g
+                initial={false}
+                animate={{ scale: phase === "idle" ? 1 : 1.04 }}
+                transition={{ duration: 0.25 }}
+                style={{ transformOrigin: "0px 0px" }}
               >
-                {n.label}
-              </text>
-              <text
-                y="4"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize="11.5"
-                fill="#ff77e5"
-                fontWeight="700"
-              >
-                {fmt(n.data)}
-              </text>
-              <text
-                y="19"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize="9.5"
-                fill="#00f0ff"
-              >
-                ∇ {fmt(n.grad)}
-              </text>
-            </motion.g>
+                <rect
+                  x="-34"
+                  y="-28"
+                  width="68"
+                  height="56"
+                  rx="11"
+                  fill="#180c2f"
+                  stroke={
+                    phase === "backward"
+                      ? "#00f0ff"
+                      : phase === "forward"
+                        ? "#ff4fd8"
+                        : "#6b548f"
+                  }
+                  strokeWidth="1.8"
+                />
+                <text
+                  y="-12"
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono)"
+                  fontSize="9.5"
+                  fill="#e2e8f0"
+                  fontWeight="600"
+                >
+                  {n.label}
+                </text>
+                <text
+                  y="4"
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono)"
+                  fontSize="11.5"
+                  fill="#ff77e5"
+                  fontWeight="700"
+                >
+                  {fmt(n.data)}
+                </text>
+                <text
+                  y="19"
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono)"
+                  fontSize="9.5"
+                  fill="#00f0ff"
+                >
+                  ∇ {fmt(n.grad)}
+                </text>
+              </motion.g>
+            </g>
           ))}
 
           {/* Legend cleanly separated below node b */}

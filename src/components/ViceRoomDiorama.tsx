@@ -561,16 +561,16 @@ export function ViceRoomDiorama({
               <rect x="920" y="282" width="16" height="22" rx="3" fill="#231238" />
               <rect x="1320" y="282" width="16" height="22" rx="3" fill="#231238" />
               <text
-                x="1142"
-                y="252"
+                x="1025"
+                y="124"
                 textAnchor="middle"
                 fontFamily="var(--font-mono)"
                 fontSize="10"
                 letterSpacing="3"
                 fill="#f0abfc"
-                opacity="0.72"
+                opacity="0.82"
               >
-                VHS ARCHIVE • VOL 01–04
+                VHS ARCHIVE • 01–04
               </text>
 
               {/* Clickable VHS Tapes 01–04 */}
@@ -1163,7 +1163,7 @@ export function ViceRoomDiorama({
         aria-label="VHS tape navigation"
         className="fixed bottom-3 left-1/2 z-20 w-[calc(100%-1.5rem)] max-w-fit -translate-x-1/2"
       >
-        <div className="flex items-center gap-1 overflow-x-auto rounded-2xl border border-[#ff4fd8]/40 bg-[#120624]/88 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
+        <div className="flex items-center gap-0.5 overflow-x-auto rounded-2xl border border-[#ff4fd8]/40 bg-[#120624]/88 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.75)] backdrop-blur-md">
           {SECTION_ORDER.map((id) => {
             const meta = TAPE_META[id];
             const isActive = activeSection === id;
@@ -1172,7 +1172,7 @@ export function ViceRoomDiorama({
                 key={id}
                 type="button"
                 onClick={() => onSelectTape(id)}
-                className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`relative flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? "text-[#110622]"
                     : "text-slate-100 hover:text-[#00f0ff]"
@@ -1198,36 +1198,36 @@ export function ViceRoomDiorama({
             type="button"
             onClick={onCycleRadio}
             title={`Radio: ${radioMeta.name}`}
-            className={`flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-2 text-xs transition cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1 rounded-xl px-2 py-2 text-xs transition cursor-pointer ${
               isPlaying
                 ? "bg-[#ff4fd8]/25 text-[#ff9ce9] ring-1 ring-[#ff4fd8]/50"
                 : "text-slate-300 hover:bg-white/10 hover:text-[#00f0ff]"
             }`}
           >
             <Radio className="h-4 w-4" />
-            <span className="hidden lg:inline">{isPlaying ? radioMeta.name : "Radio"}</span>
+            <span className="hidden xl:inline">{isPlaying ? radioMeta.name : "Radio"}</span>
           </button>
           <button
             type="button"
             onClick={onCycleSky}
             title={`Window: ${skyMode}`}
-            className="flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-2 text-xs text-slate-300 transition hover:bg-white/10 hover:text-[#ffd166] cursor-pointer"
+            className="flex shrink-0 items-center gap-1 rounded-xl px-2 py-2 text-xs text-slate-300 transition hover:bg-white/10 hover:text-[#ffd166] cursor-pointer"
           >
             <Sun className="h-4 w-4" />
-            <span className="hidden md:inline capitalize">{skyMode}</span>
+            <span className="hidden xl:inline capitalize">{skyMode}</span>
           </button>
           <button
             type="button"
             onClick={onToggleVector}
             title="Toggle Vector Mode (Tab)"
-            className={`flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-2 text-xs transition cursor-pointer ${
+            className={`flex shrink-0 items-center gap-1 rounded-xl px-2 py-2 text-xs transition cursor-pointer ${
               vectorMode
                 ? "bg-[#00f0ff]/20 text-[#00f0ff] ring-1 ring-[#00f0ff]/50"
                 : "text-slate-300 hover:bg-white/10 hover:text-[#00f0ff]"
             }`}
           >
             <Sparkles className="h-4 w-4" />
-            <span className="hidden lg:inline">Vector</span>
+            <span className="hidden xl:inline">Vector</span>
           </button>
           {hasKeycard && !drawerUnlocked && (
             <button
