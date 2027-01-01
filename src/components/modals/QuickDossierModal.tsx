@@ -1,248 +1,247 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion } from "framer-motion";
-import { Code2, Mail, MapPin, Printer, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Printer, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 
-function LinkedinIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
-    </svg>
-  );
-}
-
 interface QuickDossierModalProps {
+  open: boolean;
   onClose: () => void;
 }
 
-export function QuickDossierModal({ onClose }: QuickDossierModalProps) {
+export function QuickDossierModal({ open, onClose }: QuickDossierModalProps) {
   useEffect(() => {
+    if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  }, [open, onClose]);
 
-  const edu = portfolio.education[0];
+  const { identity, featuredStudy, projects, education, honours, skillGroups, languages } =
+    portfolio;
 
   return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Quick CV — Resume Overview"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      className="print-dossier-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-3 backdrop-blur-sm sm:p-6"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 14, scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 280, damping: 28 }}
-        className="print-dossier-card cyber-clip flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border border-[#fcee0a]/60 bg-white text-slate-900 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
-      >
-        {/* Night City toolbar (hidden when printing) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#00f0ff]/30 bg-[#05070c] px-5 py-3 text-slate-100">
-          <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#fcee0a]">
-              QUICK_DOSSIER // PRINTABLE CV
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Clean recruiter-ready one-page resume
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="cyber-clip-sm inline-flex items-center gap-1.5 bg-[#fcee0a] px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-[#05070c] transition hover:bg-white cursor-pointer"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close Quick CV"
-              className="flex h-8 w-8 items-center justify-center border border-white/20 bg-white/5 text-slate-200 transition hover:border-[#00f0ff] hover:text-[#00f0ff] cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Crisp white CV sheet */}
-        <div className="cyber-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-9 sm:py-7">
-          <div className="border-b-2 border-slate-900 pb-4">
-            <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-slate-950">
-              {portfolio.identity.name}
-            </h1>
-            <p className="mt-0.5 text-sm font-medium text-slate-700">
-              {portfolio.identity.shortRole}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-slate-600" />
-                {portfolio.identity.location}
-              </span>
-              <a
-                href={`mailto:${portfolio.identity.email}`}
-                className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
-              >
-                <Mail className="h-3.5 w-3.5 text-slate-600" />
-                {portfolio.identity.email}
-              </a>
-              <a
-                href={portfolio.identity.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
-              >
-                <LinkedinIcon className="h-3.5 w-3.5 text-slate-600" />
-                linkedin.com/in/taha-utkan-ozbay
-              </a>
-              {portfolio.identity.github && (
-                <a
-                  href={portfolio.identity.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 underline decoration-slate-400 hover:text-slate-950"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Printable Curriculum Vitae"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
+          className="print-dossier-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="print-dossier-card flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border border-white/15 bg-white text-slate-900 shadow-2xl"
+          >
+            {/* Dark modal toolbar (hidden when printing) */}
+            <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#111114] px-5 py-3 text-[#e4e4e7]">
+              <div className="font-mono text-xs text-[#8b8d97]">
+                Curriculum Vitae · {identity.name}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 bg-[#eaff00] px-3 py-1.5 font-mono text-xs font-semibold text-[#09090b] transition hover:bg-white cursor-pointer"
                 >
-                  <Code2 className="h-3.5 w-3.5 text-slate-600" />
-                  {portfolio.identity.github.replace(/^https?:\/\//, "")}
-                </a>
-              )}
-            </div>
-          </div>
-
-          <section className="mt-5">
-            <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-              About Me
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-800">
-              {portfolio.about.summary}
-            </p>
-          </section>
-
-          {edu && (
-            <section className="mt-5">
-              <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-                Education
-              </h2>
-              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-950">
-                    {edu.degree}
-                  </h3>
-                  <p className="text-xs text-slate-700">
-                    {edu.institution} · {edu.location}
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-slate-600">
-                  {edu.period}
-                </span>
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>Print / Save PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close CV modal"
+                  className="flex h-8 w-8 items-center justify-center border border-white/15 text-[#8b8d97] transition hover:text-white cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-800">
-                <li>
-                  Cumulative GPA: <strong>{edu.gpa}</strong> ({edu.ects})
-                </li>
-                <li>{edu.highlight}</li>
-                <li>Completed: {edu.completedCoursework.join(", ")}</li>
-                <li>
-                  In Progress (Fall 2026): {edu.inProgressCoursework.join(", ")}
-                </li>
-                <li>
-                  Planned (Spring 2027): {edu.plannedCoursework.join(", ")}
-                </li>
-              </ul>
-            </section>
-          )}
+            </div>
 
-          <section className="mt-5">
-            <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-              Projects
-            </h2>
-            <div className="mt-2.5 space-y-3.5">
-              {portfolio.projects.map((p) => (
-                <div key={p.id}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+            {/* Clean white resume body */}
+            <div className="flex-1 overflow-y-auto px-6 py-7 sm:px-10 sm:py-8">
+              <header className="border-b-2 border-slate-900 pb-4">
+                <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-slate-950">
+                  {identity.name}
+                </h1>
+                <p className="mt-0.5 text-sm font-medium text-slate-700">
+                  {identity.role} · {identity.affiliation}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
+                  <span>{identity.location}</span>
+                  <a
+                    href={`mailto:${identity.email}`}
+                    className="underline decoration-slate-400 hover:text-slate-950"
+                  >
+                    {identity.email}
+                  </a>
+                  <a
+                    href={identity.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 underline decoration-slate-400 hover:text-slate-950"
+                  >
+                    {identity.githubHandle}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={identity.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 underline decoration-slate-400 hover:text-slate-950"
+                  >
+                    {identity.linkedinHandle}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </header>
+
+              <section className="mt-5">
+                <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                  Summary
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-slate-800 sm:text-sm">
+                  {identity.bio}
+                </p>
+              </section>
+
+              <section className="mt-5">
+                <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                  Education
+                </h2>
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
                     <h3 className="text-sm font-bold text-slate-950">
-                      {p.title}
+                      {education.degree}
                     </h3>
-                    <span className="font-mono text-[11px] text-slate-600">
-                      {p.timeframe}
-                    </span>
+                    <p className="text-xs text-slate-700">
+                      {education.institution} · {education.location}
+                    </p>
                   </div>
-                  <p className="text-xs font-medium text-slate-700">{p.role}</p>
-                  <ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-slate-800">
-                    {p.highlights.map((h, idx) => (
-                      <li key={idx}>{h}</li>
-                    ))}
-                  </ul>
+                  <span className="font-mono text-xs text-slate-600">
+                    {education.period}
+                  </span>
                 </div>
-              ))}
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-800">
+                  <li>
+                    Cumulative GPA: <strong>{education.gpa}</strong> (
+                    {education.ects})
+                  </li>
+                  <li>{education.highlight}</li>
+                  <li>Completed: {education.completedCoursework.join(", ")}</li>
+                  <li>
+                    In Progress (Fall 2026):{" "}
+                    {education.inProgressCoursework.join(", ")}
+                  </li>
+                  <li>
+                    Planned (Spring 2027):{" "}
+                    {education.plannedCoursework.join(", ")}
+                  </li>
+                </ul>
+              </section>
+
+              <section className="mt-5">
+                <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                  Research & Projects
+                </h2>
+                <div className="mt-2.5 space-y-3.5">
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-sm font-bold text-slate-950">
+                        {featuredStudy.title}: {featuredStudy.subtitle}
+                      </h3>
+                      <span className="font-mono text-[11px] text-slate-600">
+                        {featuredStudy.timeframe}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-800">
+                      {featuredStudy.summary} {featuredStudy.finding}
+                    </p>
+                  </div>
+                  {projects.map((p) => (
+                    <div key={p.id}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-sm font-bold text-slate-950">
+                          {p.title}
+                        </h3>
+                        <span className="font-mono text-[11px] text-slate-600">
+                          {p.timeframe}
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-slate-600">
+                        {p.role}
+                      </p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-xs text-slate-800">
+                        {p.highlights.map((h, i) => (
+                          <li key={i}>{h}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <section>
+                  <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                    Technical Stack
+                  </h2>
+                  <div className="mt-2 space-y-1.5 text-xs text-slate-800">
+                    {skillGroups.map((g) => (
+                      <p key={g.label}>
+                        <strong>{g.label}:</strong> {g.items.join(", ")}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                    Languages
+                  </h2>
+                  <div className="mt-2 space-y-1.5 text-xs text-slate-800">
+                    {languages.map((l) => (
+                      <p key={l.name}>
+                        <strong>{l.name}</strong> ({l.level})
+                        {l.note ? ` — ${l.note}` : ""}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+              </div>
+
+              <section className="mt-5">
+                <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
+                  Honours & Competitions
+                </h2>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-800">
+                  {honours.map((h) => (
+                    <li key={h.title}>
+                      <strong>
+                        {h.title} ({h.year}):
+                      </strong>{" "}
+                      {h.detail}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </div>
-          </section>
-
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <section>
-              <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-                Technical Skills
-              </h2>
-              <div className="mt-2 space-y-1.5 text-xs text-slate-800">
-                {portfolio.skillCategories.map((cat) => (
-                  <p key={cat.id}>
-                    <strong>{cat.label}:</strong>{" "}
-                    {cat.skills.map((s) => s.name).join(", ")}
-                  </p>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-                Languages
-              </h2>
-              <div className="mt-2 space-y-1.5 text-xs text-slate-800">
-                {portfolio.languages.map((l) => (
-                  <p key={l.name}>
-                    <strong>{l.name}</strong> ({l.proficiency}) — {l.detail}
-                  </p>
-                ))}
-              </div>
-            </section>
-          </div>
-
-          <section className="mt-5">
-            <h2 className="border-b border-slate-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-slate-900">
-              Honours & Awards
-            </h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-800">
-              {portfolio.honours.map((h) => (
-                <li key={h.id}>
-                  <strong>
-                    {h.title} ({h.year}):
-                  </strong>{" "}
-                  {h.detail}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </motion.div>
-    </motion.div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

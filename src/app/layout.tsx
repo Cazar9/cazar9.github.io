@@ -1,33 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Rajdhani, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Big_Shoulders, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const rajdhani = Rajdhani({
-  variable: "--font-rajdhani",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const bigShoulders = Big_Shoulders({
+  variable: "--font-big-shoulders",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Taha Utkan Özbay // CAZAR_OS — Netrunner Portfolio",
+  title: "Taha Utkan Özbay — Computer Engineering & ML Systems",
   description:
-    "Night City Cyberdeck OS portfolio of Taha Utkan Özbay — Computer Engineering student at Gebze Technical University building ML systems, C++ autodiff from scratch, representation learning, and world models (JEPA).",
+    "Portfolio of Taha Utkan Özbay, Computer Engineering student at Gebze Technical University building reverse-mode autodiff in C++ and studying representation learning, mechanistic interpretability, and JEPA world models.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070c",
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({
@@ -38,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${rajdhani.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
+      className={`${bigShoulders.variable} ${interTight.variable} ${jetbrainsMono.variable} h-full antialiased dark scroll-smooth`}
     >
-      <body className="min-h-full bg-[#05070c] text-[#f1f5f9] font-sans overflow-x-hidden selection:bg-[#fcee0a] selection:text-[#05070c]">
+      <body className="min-h-full bg-[#09090b] text-[#e4e4e7] font-sans overflow-x-hidden selection:bg-[#eaff00] selection:text-[#09090b]">
         {children}
       </body>
     </html>
