@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Plus_Jakarta_Sans, JetBrains_Mono, Caveat } from "next/font/google";
+import { Yellowtail, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+const yellowtail = Yellowtail({
+  variable: "--font-yellowtail",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -17,23 +23,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Taha Utkan Özbay — Bonfire of Dreams",
+  title: "Taha Utkan Özbay — Ocean View '86",
   description:
-    "Interactive twilight camp portfolio of Taha Utkan Özbay — Computer Engineering student at Gebze Technical University exploring ML systems, autodiff in C++, representation learning, and world models.",
+    "Interactive 1986 Vice City Ocean View hotel desk portfolio of Taha Utkan Özbay — Computer Engineering student at Gebze Technical University exploring ML systems, C++ autodiff, representation learning, and world models.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d1321",
+  themeColor: "#120726",
 };
 
 export default function RootLayout({
@@ -44,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${caveat.variable} h-full antialiased dark`}
+      className={`${yellowtail.variable} ${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full bg-[#0b101d] text-[#f3ead8] font-sans overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
+      <body className="min-h-full bg-[#110622] text-[#fff6fb] font-sans overflow-x-hidden selection:bg-[#ff4fd8]/35 selection:text-white">
         {children}
       </body>
     </html>

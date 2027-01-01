@@ -1,21 +1,20 @@
-# Taha Utkan Özbay — Bonfire of Dreams
+# Taha Utkan Özbay — Ocean View '86
 
-Interactive twilight camp portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
-
-Inspired by the quiet *Bonfire of Dreams* atmosphere — warm firelight, distant valley campfires, hand-inked silhouettes, and zero blood or gore.
+Interactive 1986 **Vice City** hotel desk portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
 ## Features
 
-- **Interactive Twilight Camp Diorama:** 5-layer cursor parallax, spring camera zoom, drifting velocity-trailed embers, shooting stars, and reactive **Puck** companion.
-- **Astral Sight (`Tab`):** Toggles a glowing latent computation graph & JEPA representation overlay linking every camp artifact.
-- **Interactive Autodiff Forge:** Live reverse-mode automatic differentiation playground inside **The Armory → C++ Autodiff Engine**.
-- **Artifact Sections:** Projects (*Dragon Slayer*), Journey (*Hawk Banner*), Skills (*Iron Gauntlet*), About (*Cloak & Pack*), Chronicles (*Elf-Dust Scroll*), Contact (*Signal Horn*), and a secret 3D-flip **Astral Memory** mini-game (*Elf Crystal*).
-- **Struggler's Log:** 14 discoverable camp secrets (including a hidden iron key, locked chest, lute ambience, sky cycle, and Konami code aura).
-- **Quick Dossier:** Zero-friction one-page CV modal with Print / Save PDF support.
+- **Ocean View Room 3C Diorama:** Art-Deco window overlooking Ocean Beach, swaying palms, cruising coupe, interactive Venetian blinds, glowing neon sign, desk lamp, and multi-layer cursor parallax.
+- **1986 CRT TV & VHS Tapes:** Load color-coded VHS tapes (`Projects`, `Journey`, `Skills`, `About`, `Chronicles`, `Hotline`) into the `VICEVISION 86` deck.
+- **3-Station Procedural Synthwave Radio:** Click the boombox to cycle **WAVE 103**, **FLASH FM**, and **EMOTION 98.3** with animated equalizer bars and classic Vice City station banners.
+- **Vector Mode (`Tab`):** Reveals a glowing cyan/magenta computation graph linking every room artifact.
+- **CRT Autodiff Lab:** Interactive reverse-mode automatic differentiation oscilloscope inside **Projects → C++ Autodiff Engine**.
+- **Hidden Packages & Bonus Tape:** 14 discoverable room secrets, a hidden Room 3C keycard, a locked drawer, and a secret 3D-flip neon memory game.
+- **Quick CV:** Clean, light, printable one-page resume overlay.
 
 ## Updating Content
 
-All portfolio data lives in a single file:
+All portfolio data lives in:
 
 ```
 src/data/portfolio.ts
@@ -29,11 +28,3 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-## Deployment
-
-Configured for **GitHub Pages** static export via `.github/workflows/deploy.yml` on pushes to `master`.
-
-```bash
-npm run lint && npm run build
-```

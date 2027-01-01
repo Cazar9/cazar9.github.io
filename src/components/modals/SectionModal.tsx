@@ -7,9 +7,8 @@ import {
   ChevronRight,
   Volume2,
   VolumeX,
-  X,
 } from "lucide-react";
-import { SECTION_META, SECTION_ORDER, type SectionId } from "@/data/portfolio";
+import { SECTION_ORDER, TAPE_META, type SectionId } from "@/data/portfolio";
 
 interface SectionModalProps {
   section: SectionId;
@@ -28,7 +27,7 @@ export function SectionModal({
   onClose,
   children,
 }: SectionModalProps) {
-  const meta = SECTION_META[section];
+  const meta = TAPE_META[section];
   const currentIndex = SECTION_ORDER.indexOf(section);
   const canCycle = currentIndex !== -1;
 
@@ -65,43 +64,46 @@ export function SectionModal({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={`${meta.title} — ${meta.gear}`}
+      aria-label={`Tape ${meta.tape}: ${meta.title}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="no-print fixed inset-0 z-40 flex items-center justify-center bg-black/62 p-3 backdrop-blur-sm sm:p-6"
+      className="no-print fixed inset-0 z-40 flex items-center justify-center bg-[#090314]/72 p-3 backdrop-blur-sm sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 26, scale: 0.94 }}
+        initial={{ opacity: 0, y: 24, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 18, scale: 0.96 }}
+        exit={{ opacity: 0, y: 16, scale: 0.96 }}
         transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        className="iron-bezel relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl p-2 sm:p-3"
+        className="crt-bezel relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl p-2.5 sm:p-3.5"
       >
-        {/* Corner iron rivets */}
-        <span className="pointer-events-none absolute top-3 left-3 h-2 w-2 rounded-full bg-slate-500/70" />
-        <span className="pointer-events-none absolute top-3 right-3 h-2 w-2 rounded-full bg-slate-500/70" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-2 w-2 rounded-full bg-slate-500/70" />
-        <span className="pointer-events-none absolute bottom-3 right-3 h-2 w-2 rounded-full bg-slate-500/70" />
-
-        {/* Bezel header bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5 pt-1 sm:px-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+        {/* Top VCR OSD Header */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5 pt-0.5 sm:px-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className="h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_10px_currentColor]"
+              style={{ backgroundColor: meta.color, color: meta.color }}
+            />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-base font-bold tracking-wider text-amber-200 sm:text-lg truncate">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-emerald-300">
+                  ▶ PLAY SP
+                </span>
+                <span
+                  className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#110622]"
+                  style={{ backgroundColor: meta.color }}
+                >
+                  TAPE {meta.tape}
+                </span>
+                <h2 className="font-display text-base font-bold text-white sm:text-lg truncate">
                   {meta.title}
                 </h2>
-                <span className="hidden rounded-full border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-200 sm:inline">
-                  {meta.gear}
-                </span>
               </div>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-300/80 truncate">
                 {meta.subtitle}
               </p>
             </div>
@@ -109,25 +111,25 @@ export function SectionModal({
 
           <div className="flex items-center gap-1.5">
             {canCycle && (
-              <div className="hidden items-center gap-1 rounded-xl border border-white/10 bg-black/30 p-0.5 sm:flex">
+              <div className="hidden items-center gap-1 rounded-xl border border-white/15 bg-black/35 p-0.5 sm:flex">
                 <button
                   type="button"
                   onClick={goPrev}
-                  aria-label="Previous section"
-                  title="Previous section ([)"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-300 transition hover:bg-white/10 hover:text-amber-200 cursor-pointer"
+                  aria-label="Previous tape"
+                  title="Previous tape ([)"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-200 transition hover:bg-white/10 hover:text-[#00f0ff] cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="px-1 font-mono text-[10px] text-slate-400">
-                  {currentIndex + 1}/{SECTION_ORDER.length}
+                <span className="px-1 font-mono text-[10px] text-cyan-200">
+                  CH 0{currentIndex + 1}
                 </span>
                 <button
                   type="button"
                   onClick={goNext}
-                  aria-label="Next section"
-                  title="Next section (])"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-300 transition hover:bg-white/10 hover:text-amber-200 cursor-pointer"
+                  aria-label="Next tape"
+                  title="Next tape (])"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-200 transition hover:bg-white/10 hover:text-[#00f0ff] cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -138,57 +140,56 @@ export function SectionModal({
               type="button"
               onClick={onToggleMute}
               aria-label={muted ? "Unmute sound" : "Mute sound"}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/12 bg-black/30 text-slate-200 transition hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/15 bg-black/35 text-slate-200 transition hover:border-[#00f0ff]/60 hover:text-[#00f0ff] cursor-pointer"
             >
               {muted ? (
                 <VolumeX className="h-4 w-4 text-slate-400" />
               ) : (
-                <Volume2 className="h-4 w-4 text-amber-300" />
+                <Volume2 className="h-4 w-4 text-[#00f0ff]" />
               )}
             </button>
 
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-[#2b2d36] px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400 hover:text-[#18161a] cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-[#ff4fd8]/60 bg-[#ff4fd8]/20 px-3 py-1.5 font-mono text-xs font-bold text-pink-100 transition hover:bg-[#ff4fd8] hover:text-[#110622] cursor-pointer"
             >
-              <X className="h-3.5 w-3.5" />
-              <span>Close</span>
-              <span className="hidden font-mono text-[10px] opacity-70 sm:inline">
+              <span>⏏ EJECT</span>
+              <span className="hidden text-[10px] opacity-75 sm:inline">
                 Esc
               </span>
             </button>
           </div>
         </div>
 
-        {/* Parchment content canvas with engraved corner flourishes & page-turn transitions */}
-        <div className="parchment-panel custom-scroll relative flex-1 overflow-y-auto rounded-2xl border-2 border-[#2a231c] p-4 shadow-inner sm:p-6">
-          <svg
+        {/* CRT Screen Glass Content */}
+        <div className="crt-screen custom-scroll relative flex-1 overflow-y-auto rounded-2xl border border-[#00f0ff]/30 p-4 sm:p-6">
+          {/* Very subtle non-blocking scanline glaze */}
+          <div
             aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="pointer-events-none absolute top-2 left-2 h-5 w-5 text-[#6b573e]/35"
-          >
-            <path d="M2 14V2h12" fill="none" stroke="currentColor" strokeWidth="1.8" />
-          </svg>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="pointer-events-none absolute top-2 right-2 h-5 w-5 text-[#6b573e]/35"
-          >
-            <path d="M22 14V2H10" fill="none" stroke="currentColor" strokeWidth="1.8" />
-          </svg>
+            className="crt-scanlines pointer-events-none fixed inset-0 opacity-20"
+            style={{ position: "absolute" }}
+          />
+          <div className="relative z-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={section}
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={section}
-              initial={{ opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-            >
-              {children}
-            </motion.div>
-          </AnimatePresence>
+        {/* Bottom TV Brand Strip */}
+        <div className="mt-2 flex items-center justify-between px-3 font-mono text-[10px] tracking-[0.22em] text-slate-400">
+          <span>OCEAN VIEW • ROOM 3C</span>
+          <span className="text-[#00f0ff]/80">VICEVISION 86</span>
+          <span className="hidden sm:inline">[ / ] SWITCH TAPE</span>
         </div>
       </motion.div>
     </motion.div>

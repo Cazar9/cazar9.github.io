@@ -1,46 +1,46 @@
+import type { RadioStationId } from "@/data/portfolio";
+
 export type SfxType =
   | "select"
-  | "close"
-  | "sparkle"
-  | "stoke"
-  | "unlock"
-  | "match"
+  | "vcr_insert"
+  | "vcr_eject"
+  | "radio_click"
+  | "neon_buzz"
+  | "drawer"
+  | "keycard"
   | "rattle"
-  | "steel"
-  | "astral"
-  | "parchment"
-  | "flip";
+  | "flip"
+  | "match"
+  | "vector";
 
 /**
- * Zero-dependency Web Audio engine producing a soft crackling campfire,
- * warm D-Dorian pad drone, gentle plucked lute notes, and tactile UI cues.
+ * Zero-dependency Web Audio 1986 Synthwave Radio & VCR SFX Engine.
+ * Stations: Wave 103 (arpeggio), Flash FM (upbeat pulse), Emotion 98.3 (warm pads).
  */
-class CampAudioEngine {
+class ViceAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private noiseSource: AudioBufferSourceNode | null = null;
-  private padOscA: OscillatorNode | null = null;
-  private padOscB: OscillatorNode | null = null;
-  private padGain: GainNode | null = null;
-  private crackleTimer: number | null = null;
-  private luteTimer: number | null = null;
-  private ambientPlaying = false;
-  private noteIndex = 0;
+  private seqTimer: number | null = null;
+  private step = 0;
+  private currentStation: RadioStationId = "off";
 
-  // Reflective D Dorian pentatonic frequencies (calm Bonfire of Dreams mood)
-  private readonly melody = [
-    293.66, // D4
-    349.23, // F4
-    392.0, // G4
-    440.0, // A4
-    523.25, // C5
-    440.0, // A4
-    392.0, // G4
-    329.63, // E4
-    293.66, // D4
-    261.63, // C4
-    220.0, // A3
-    293.66, // D4
+  private readonly waveNotes = [
+    220, 261.63, 329.63, 392.0, 329.63, 261.63, 196.0, 246.94,
+    293.66, 392.0, 293.66, 246.94, 174.61, 220, 261.63, 349.23,
+  ];
+  private readonly flashBass = [
+    110, 110, 110, 110, 130.81, 130.81, 146.83, 146.83,
+    98.0, 98.0, 98.0, 98.0, 123.47, 123.47, 130.81, 110,
+  ];
+  private readonly flashLead = [
+    440, 0, 523.25, 0, 659.25, 0, 587.33, 523.25,
+    392, 0, 493.88, 0, 523.25, 493.88, 440, 0,
+  ];
+  private readonly emotionChords = [
+    [220, 261.63, 329.63, 392.0], // Am7
+    [174.61, 220, 261.63, 329.63], // Fmaj7
+    [196.0, 246.94, 293.66, 392.0], // G6
+    [164.81, 196.0, 246.94, 293.66], // Em7
   ];
 
   private ensureContext(): AudioContext | null {
@@ -53,7 +53,7 @@ class CampAudioEngine {
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.28;
+      this.masterGain.gain.value = 0.24;
       this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === "suspended") {
@@ -62,184 +62,144 @@ class CampAudioEngine {
     return this.ctx;
   }
 
-  public isAmbienceActive(): boolean {
-    return this.ambientPlaying;
+  public getStation(): RadioStationId {
+    return this.currentStation;
   }
 
-  public startAmbience(): void {
+  public stopRadio(): void {
+    this.currentStation = "off";
+    if (this.seqTimer !== null) {
+      window.clearInterval(this.seqTimer);
+      this.seqTimer = null;
+    }
+  }
+
+  public setStation(station: RadioStationId): void {
+    this.stopRadio();
+    if (station === "off") return;
     const ctx = this.ensureContext();
-    if (!ctx || !this.masterGain || this.ambientPlaying) return;
-    this.ambientPlaying = true;
-
-    // Gentle filtered fire bed (warm brown-ish noise)
-    const bufferSize = ctx.sampleRate * 2;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let lastOut = 0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      data[i] = (lastOut + 0.03 * white) / 1.03;
-      lastOut = data[i];
-      data[i] *= 2.2;
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-    noise.loop = true;
-
-    const bandpass = ctx.createBiquadFilter();
-    bandpass.type = "bandpass";
-    bandpass.frequency.value = 280;
-    bandpass.Q.value = 0.7;
-
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.value = 0.14;
-
-    noise.connect(bandpass);
-    bandpass.connect(noiseGain);
-    noiseGain.connect(this.masterGain);
-    noise.start();
-    this.noiseSource = noise;
-
-    // Subtle warm D-fifth pad drone underneath the lute
-    const padFilter = ctx.createBiquadFilter();
-    padFilter.type = "lowpass";
-    padFilter.frequency.value = 240;
-
-    const padGain = ctx.createGain();
-    padGain.gain.setValueAtTime(0.001, ctx.currentTime);
-    padGain.gain.linearRampToValueAtTime(0.055, ctx.currentTime + 1.8);
-
-    const oscA = ctx.createOscillator();
-    oscA.type = "triangle";
-    oscA.frequency.value = 146.83; // D3
-
-    const oscB = ctx.createOscillator();
-    oscB.type = "sine";
-    oscB.frequency.value = 220.0; // A3
-
-    oscA.connect(padFilter);
-    oscB.connect(padFilter);
-    padFilter.connect(padGain);
-    padGain.connect(this.masterGain);
-    oscA.start();
-    oscB.start();
-
-    this.padOscA = oscA;
-    this.padOscB = oscB;
-    this.padGain = padGain;
-
-    // Occasional soft wood crackle pops
-    this.crackleTimer = window.setInterval(() => {
-      if (!this.ambientPlaying || Math.random() > 0.45) return;
-      this.playCracklePop();
-    }, 480);
-
-    // Slow plucked lute arpeggio
-    this.playLuteNote();
-    this.luteTimer = window.setInterval(() => {
-      if (!this.ambientPlaying) return;
-      this.playLuteNote();
-    }, 2400);
-  }
-
-  public stopAmbience(): void {
-    this.ambientPlaying = false;
-    if (this.noiseSource) {
-      try {
-        this.noiseSource.stop();
-      } catch {
-        // Ignore if already stopped
-      }
-      this.noiseSource.disconnect();
-      this.noiseSource = null;
-    }
-    if (this.padOscA) {
-      try {
-        this.padOscA.stop();
-      } catch {
-        // Ignore
-      }
-      this.padOscA.disconnect();
-      this.padOscA = null;
-    }
-    if (this.padOscB) {
-      try {
-        this.padOscB.stop();
-      } catch {
-        // Ignore
-      }
-      this.padOscB.disconnect();
-      this.padOscB = null;
-    }
-    if (this.padGain) {
-      this.padGain.disconnect();
-      this.padGain = null;
-    }
-    if (this.crackleTimer !== null) {
-      window.clearInterval(this.crackleTimer);
-      this.crackleTimer = null;
-    }
-    if (this.luteTimer !== null) {
-      window.clearInterval(this.luteTimer);
-      this.luteTimer = null;
-    }
-  }
-
-  private playCracklePop(): void {
-    const ctx = this.ctx;
     if (!ctx || !this.masterGain) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(900 + Math.random() * 1100, now);
-    osc.frequency.exponentialRampToValueAtTime(160, now + 0.028);
 
-    gain.gain.setValueAtTime(0.03 + Math.random() * 0.025, now);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.03);
+    this.currentStation = station;
+    this.step = 0;
 
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-    osc.start(now);
-    osc.stop(now + 0.035);
+    if (station === "wave") {
+      this.playWaveTick();
+      this.seqTimer = window.setInterval(() => this.playWaveTick(), 240);
+    } else if (station === "flash") {
+      this.playFlashTick();
+      this.seqTimer = window.setInterval(() => this.playFlashTick(), 205);
+    } else if (station === "emotion") {
+      this.playEmotionChord();
+      this.seqTimer = window.setInterval(() => this.playEmotionChord(), 2800);
+    }
   }
 
-  private playLuteNote(): void {
+  private playWaveTick(): void {
     const ctx = this.ctx;
-    if (!ctx || !this.masterGain) return;
+    if (!ctx || !this.masterGain || this.currentStation !== "wave") return;
     const now = ctx.currentTime;
-    const freq = this.melody[this.noteIndex % this.melody.length];
-    this.noteIndex += 1;
+    const freq = this.waveNotes[this.step % this.waveNotes.length];
+    this.step += 1;
 
     const osc = ctx.createOscillator();
-    const harmonic = ctx.createOscillator();
+    const sub = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
-    osc.type = "triangle";
+    osc.type = "sawtooth";
     osc.frequency.setValueAtTime(freq, now);
-
-    harmonic.type = "sine";
-    harmonic.frequency.setValueAtTime(freq * 2, now);
+    sub.type = "triangle";
+    sub.frequency.setValueAtTime(freq * 0.5, now);
 
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1400, now);
-    filter.frequency.exponentialRampToValueAtTime(360, now + 2.0);
+    filter.frequency.setValueAtTime(1600, now);
+    filter.frequency.exponentialRampToValueAtTime(340, now + 0.22);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.11, now + 0.035);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.1);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.26);
 
     osc.connect(filter);
-    harmonic.connect(filter);
+    sub.connect(filter);
     filter.connect(gain);
     gain.connect(this.masterGain);
 
     osc.start(now);
-    harmonic.start(now);
-    osc.stop(now + 2.15);
-    harmonic.stop(now + 2.15);
+    sub.start(now);
+    osc.stop(now + 0.28);
+    sub.stop(now + 0.28);
+  }
+
+  private playFlashTick(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.masterGain || this.currentStation !== "flash") return;
+    const now = ctx.currentTime;
+    const idx = this.step % this.flashBass.length;
+    const bassFreq = this.flashBass[idx];
+    const leadFreq = this.flashLead[idx];
+    this.step += 1;
+
+    // Punchy octave bass pulse
+    const bass = ctx.createOscillator();
+    const bassFilter = ctx.createBiquadFilter();
+    const bassGain = ctx.createGain();
+    bass.type = "sawtooth";
+    bass.frequency.setValueAtTime(bassFreq, now);
+    bassFilter.type = "lowpass";
+    bassFilter.frequency.setValueAtTime(680, now);
+    bassFilter.frequency.exponentialRampToValueAtTime(160, now + 0.17);
+    bassGain.gain.setValueAtTime(0.12, now);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    bass.connect(bassFilter);
+    bassFilter.connect(bassGain);
+    bassGain.connect(this.masterGain);
+    bass.start(now);
+    bass.stop(now + 0.19);
+
+    if (leadFreq > 0) {
+      const lead = ctx.createOscillator();
+      const leadGain = ctx.createGain();
+      lead.type = "triangle";
+      lead.frequency.setValueAtTime(leadFreq, now);
+      leadGain.gain.setValueAtTime(0.09, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+      lead.connect(leadGain);
+      leadGain.connect(this.masterGain);
+      lead.start(now);
+      lead.stop(now + 0.24);
+    }
+  }
+
+  private playEmotionChord(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.masterGain || this.currentStation !== "emotion") return;
+    const now = ctx.currentTime;
+    const chord = this.emotionChords[this.step % this.emotionChords.length];
+    this.step += 1;
+
+    chord.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = i === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime((i - 1.5) * 4.5, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(920, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.065, now + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.65);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.masterGain!);
+      osc.start(now);
+      osc.stop(now + 2.75);
+    });
   }
 
   public playSfx(type: SfxType, muted: boolean): void {
@@ -274,70 +234,50 @@ class CampAudioEngine {
 
     switch (type) {
       case "select":
-        tone(280, 420, 0.12, 0.14, "triangle");
-        tone(560, 620, 0.09, 0.07, "sine", 0.03);
+        tone(420, 620, 0.09, 0.1, "triangle");
         break;
-      case "close":
-        tone(340, 190, 0.14, 0.12, "triangle");
+      case "vcr_insert":
+        tone(110, 75, 0.14, 0.18, "square", 0);
+        tone(190, 320, 0.2, 0.09, "triangle", 0.09);
+        tone(440, 660, 0.16, 0.06, "sine", 0.18);
         break;
-      case "sparkle":
-        tone(740, 980, 0.18, 0.1, "sine", 0);
-        tone(1108, 1320, 0.22, 0.08, "sine", 0.07);
-        tone(1480, 1760, 0.28, 0.06, "sine", 0.14);
+      case "vcr_eject":
+        tone(340, 140, 0.16, 0.12, "triangle", 0);
+        tone(95, 65, 0.12, 0.15, "square", 0.12);
         break;
-      case "stoke":
-        tone(140, 290, 0.22, 0.18, "sawtooth");
-        tone(260, 520, 0.26, 0.08, "triangle", 0.05);
+      case "radio_click":
+        tone(920, 260, 0.04, 0.12, "square", 0);
+        tone(520, 780, 0.08, 0.06, "sine", 0.05);
         break;
-      case "unlock":
-        tone(330, 330, 0.12, 0.12, "triangle", 0);
-        tone(440, 440, 0.14, 0.12, "triangle", 0.1);
-        tone(659, 659, 0.28, 0.14, "sine", 0.2);
+      case "neon_buzz":
+        tone(120, 120, 0.18, 0.08, "sawtooth", 0);
+        tone(640, 880, 0.22, 0.05, "sine", 0.04);
         break;
-      case "match":
-        tone(523, 523, 0.12, 0.11, "sine", 0);
-        tone(659, 659, 0.2, 0.12, "sine", 0.08);
+      case "drawer":
+        tone(150, 95, 0.16, 0.12, "triangle", 0);
+        break;
+      case "keycard":
+        tone(660, 880, 0.12, 0.1, "sine", 0);
+        tone(990, 1320, 0.18, 0.09, "sine", 0.08);
         break;
       case "rattle":
-        tone(120, 90, 0.07, 0.12, "square", 0);
-        tone(110, 85, 0.07, 0.1, "square", 0.09);
+        tone(120, 85, 0.06, 0.11, "square", 0);
+        tone(105, 80, 0.06, 0.09, "square", 0.08);
         break;
-      case "steel":
-        tone(420, 620, 0.34, 0.07, "sine", 0);
-        tone(840, 1280, 0.42, 0.05, "triangle", 0.02);
-        tone(210, 140, 0.24, 0.09, "sawtooth", 0);
-        break;
-      case "astral":
-        tone(293.66, 440, 0.46, 0.09, "sine", 0);
-        tone(440, 659.25, 0.52, 0.07, "sine", 0.06);
-        tone(587.33, 880, 0.58, 0.06, "triangle", 0.12);
-        break;
-      case "parchment": {
-        const bufferLen = Math.floor(ctx.sampleRate * 0.14);
-        const buf = ctx.createBuffer(1, bufferLen, ctx.sampleRate);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < bufferLen; i++) {
-          ch[i] = (Math.random() * 2 - 1) * (1 - i / bufferLen);
-        }
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        const hp = ctx.createBiquadFilter();
-        hp.type = "bandpass";
-        hp.frequency.value = 1800;
-        hp.Q.value = 1.2;
-        const g = ctx.createGain();
-        g.gain.value = 0.09;
-        src.connect(hp);
-        hp.connect(g);
-        g.connect(this.masterGain);
-        src.start(now);
-        break;
-      }
       case "flip":
-        tone(460, 620, 0.08, 0.09, "triangle", 0);
+        tone(480, 720, 0.08, 0.08, "triangle", 0);
+        break;
+      case "match":
+        tone(523.25, 523.25, 0.11, 0.1, "sine", 0);
+        tone(659.25, 659.25, 0.14, 0.1, "sine", 0.07);
+        tone(783.99, 783.99, 0.22, 0.11, "sine", 0.14);
+        break;
+      case "vector":
+        tone(220, 440, 0.28, 0.08, "sine", 0);
+        tone(440, 880, 0.32, 0.06, "triangle", 0.06);
         break;
     }
   }
 }
 
-export const campAudio = new CampAudioEngine();
+export const viceAudio = new ViceAudioEngine();

@@ -56,11 +56,11 @@ export function QuickDossierModal({ onClose }: QuickDossierModalProps) {
       >
         <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-[#141824] px-5 py-3 text-slate-100">
           <div>
-            <p className="font-display text-sm font-bold tracking-wide text-amber-200">
-              Quick Dossier · CV View
+            <p className="font-display text-sm font-bold tracking-wide text-[#ff9ce9]">
+              Quick CV · One-Page Dossier
             </p>
             <p className="text-[11px] text-slate-400">
-              Clean one-page summary generated directly from portfolio.ts
+              Clean recruiter-friendly summary & print view
             </p>
           </div>
           <div className="flex items-center gap-2">

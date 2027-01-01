@@ -44,33 +44,32 @@ export function ContactView({ onOpenDossier }: ContactViewProps) {
 
   return (
     <div className="grid gap-5 md:grid-cols-[1.2fr_1fr]">
-      {/* Signal Horn primary card */}
-      <div className="rounded-2xl border-2 border-[#2a231c] bg-[#181b26] p-5 text-[#f3ead8] shadow-lg">
+      <div className="rounded-2xl border border-[#ffd166]/35 bg-[#120926]/90 p-5 text-white shadow-lg">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-amber-300">
-            Signal Beacon · Online
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#ffd166]">
+            Ocean View Hotline · Live
           </span>
           <div className="flex items-end gap-1 h-5" aria-hidden="true">
             {[0.45, 0.65, 0.82, 1].map((h, i) => (
               <motion.span
                 key={i}
                 initial={{ scaleY: 0.3 }}
-                animate={{ scaleY: [0.65, 1, 0.72] }}
+                animate={{ scaleY: [0.6, 1, 0.7] }}
                 transition={{
-                  duration: 1.6,
+                  duration: 1.5,
                   repeat: Infinity,
-                  delay: i * 0.18,
+                  delay: i * 0.16,
                   ease: "easeInOut",
                 }}
                 style={{ height: `${h * 20}px` }}
-                className="w-1.5 origin-bottom rounded-sm bg-amber-300"
+                className="w-1.5 origin-bottom rounded-sm bg-[#00f0ff]"
               />
             ))}
           </div>
         </div>
 
-        <h3 className="mt-3 font-display text-2xl font-bold text-[#f3ead8]">
-          Reach out across the realm
+        <h3 className="mt-3 font-display text-2xl font-bold text-white">
+          Drop a line to Room 3C
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">
           Open to discussing research ideas (world models, JEPA, mechanistic
@@ -78,19 +77,19 @@ export function ContactView({ onOpenDossier }: ContactViewProps) {
           internships.
         </p>
 
-        <div className="mt-5 rounded-xl border border-amber-400/35 bg-black/35 p-3.5">
+        <div className="mt-5 rounded-xl border border-[#00f0ff]/35 bg-black/45 p-3.5">
           <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
             Direct Email
           </p>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-sm font-medium text-amber-200 break-all">
+            <span className="font-mono text-sm font-medium text-[#00f0ff] break-all">
               {portfolio.identity.email}
             </span>
             <motion.button
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-400 hover:text-[#18161a] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#00f0ff]/45 bg-[#00f0ff]/15 px-3 py-1.5 text-xs font-semibold text-[#00f0ff] transition hover:bg-[#00f0ff] hover:text-[#110622] cursor-pointer"
             >
               {copied ? (
                 <>
@@ -110,7 +109,7 @@ export function ContactView({ onOpenDossier }: ContactViewProps) {
         <div className="mt-4 flex flex-wrap gap-2.5">
           <a
             href={`mailto:${portfolio.identity.email}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-semibold text-[#18161a] transition hover:bg-amber-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff4fd8] to-[#ff8c42] px-4 py-2.5 text-xs font-bold text-[#110622] transition hover:brightness-110"
           >
             <Send className="h-3.5 w-3.5" />
             <span>Send an Email</span>
@@ -118,92 +117,74 @@ export function ContactView({ onOpenDossier }: ContactViewProps) {
           <button
             type="button"
             onClick={onOpenDossier}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-[#f3ead8] transition hover:bg-white/20 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" />
-            <span>Open Quick Dossier</span>
+            <span>Open Quick CV</span>
           </button>
         </div>
       </div>
 
-      {/* Links list */}
       <div className="space-y-3">
         <a
           href={portfolio.identity.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[#2a231c]/80 bg-[#fbf6ea] p-4 shadow-[4px_4px_0px_rgba(42,35,28,0.14)] transition hover:-translate-y-0.5 hover:border-[#1d1917]"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 transition hover:-translate-y-0.5 hover:border-[#00f0ff]/60 hover:bg-white/10"
         >
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0a66c2] text-white">
               <LinkedinIcon className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-display text-sm font-bold text-[#1d1917]">
+              <p className="font-display text-sm font-bold text-white">
                 LinkedIn
               </p>
-              <p className="text-xs text-[#645441]">in/taha-utkan-ozbay</p>
+              <p className="text-xs text-slate-300">in/taha-utkan-ozbay</p>
             </div>
           </div>
-          <span className="font-mono text-xs text-amber-800">Open →</span>
+          <span className="font-mono text-xs text-[#00f0ff]">Open →</span>
+        </a>
+
+        <a
+          href={portfolio.identity.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 transition hover:-translate-y-0.5 hover:border-[#ff4fd8]/60 hover:bg-white/10"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white border border-white/15">
+              <Code2 className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-display text-sm font-bold text-white">
+                GitHub
+              </p>
+              <p className="text-xs text-slate-300">github.com/Cazar9</p>
+            </div>
+          </div>
+          <span className="font-mono text-xs text-[#ff4fd8]">Open →</span>
         </a>
 
         <a
           href={`mailto:${portfolio.identity.email}`}
-          className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[#2a231c]/80 bg-[#fbf6ea] p-4 shadow-[4px_4px_0px_rgba(42,35,28,0.14)] transition hover:-translate-y-0.5 hover:border-[#1d1917]"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 transition hover:-translate-y-0.5 hover:border-[#ffd166]/60 hover:bg-white/10"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1d1917] text-amber-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ffd166] text-[#110622]">
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-display text-sm font-bold text-[#1d1917]">
+              <p className="font-display text-sm font-bold text-white">
                 Email Client
               </p>
-              <p className="text-xs text-[#645441]">
+              <p className="text-xs text-slate-300">
                 {portfolio.identity.email}
               </p>
             </div>
           </div>
-          <span className="font-mono text-xs text-amber-800">Write →</span>
+          <span className="font-mono text-xs text-[#ffd166]">Write →</span>
         </a>
-
-        {portfolio.identity.github ? (
-          <a
-            href={portfolio.identity.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between gap-3 rounded-2xl border-2 border-[#2a231c]/80 bg-[#fbf6ea] p-4 shadow-[4px_4px_0px_rgba(42,35,28,0.14)] transition hover:-translate-y-0.5 hover:border-[#1d1917]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white">
-                <Code2 className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-display text-sm font-bold text-[#1d1917]">
-                  GitHub
-                </p>
-                <p className="text-xs text-[#645441]">Code & experiments</p>
-              </div>
-            </div>
-            <span className="font-mono text-xs text-amber-800">Open →</span>
-          </a>
-        ) : (
-          <div className="rounded-2xl border-2 border-dashed border-[#6d5d48]/45 bg-[#eee3ce]/70 p-4 text-xs text-[#5d4d3b]">
-            <p className="font-semibold text-[#3c3022]">GitHub link slot ready</p>
-            <p className="mt-0.5">
-              Set{" "}
-              <code className="rounded bg-[#dcc9a9] px-1 font-mono">
-                identity.github
-              </code>{" "}
-              in{" "}
-              <code className="rounded bg-[#dcc9a9] px-1 font-mono">
-                src/data/portfolio.ts
-              </code>{" "}
-              whenever you&apos;re ready to display it.
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );

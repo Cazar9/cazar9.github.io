@@ -19,7 +19,6 @@ export function SkillsView() {
 
   return (
     <div className="space-y-5">
-      {/* Category tabs + average mastery readout */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {portfolio.skillCategories.map((cat) => {
@@ -29,17 +28,17 @@ export function SkillsView() {
                 key={cat.id}
                 type="button"
                 onClick={() => setTabId(cat.id)}
-                className={`relative rounded-xl border-2 px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`relative rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                   active
-                    ? "border-[#1d1917] text-amber-300"
-                    : "border-[#3c332a]/35 bg-[#faf4e8] text-[#3a3026] hover:border-[#1d1917]"
+                    ? "border-[#ff4fd8] text-[#110622]"
+                    : "border-white/15 bg-white/5 text-slate-200 hover:border-[#00f0ff]/60 hover:text-[#00f0ff]"
                 }`}
               >
                 {active && (
                   <motion.span
-                    layoutId="skillTabBg"
+                    layoutId="viceSkillTabBg"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 rounded-[10px] bg-[#1d1917] shadow-[2px_2px_0px_#b45309]"
+                    className="absolute inset-0 rounded-[11px] bg-gradient-to-r from-[#ff4fd8] to-[#00f0ff]"
                   />
                 )}
                 <span className="relative z-10">{cat.label}</span>
@@ -48,13 +47,12 @@ export function SkillsView() {
           })}
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border-2 border-[#2a231c] bg-[#1d1917] px-3 py-1.5 font-mono text-xs text-amber-200">
+        <div className="flex items-center gap-2 rounded-xl border border-[#ffd166]/45 bg-black/45 px-3 py-1.5 font-mono text-xs">
           <span className="text-slate-400">AVG. LV</span>
-          <span className="font-bold text-amber-300">{avgLevel}</span>
+          <span className="font-bold text-[#ffd166]">{avgLevel}</span>
         </div>
       </div>
 
-      {/* Forged 10-segment level bars with sequential heating animation */}
       <AnimatePresence mode="wait">
         <motion.div
           key={category.id}
@@ -67,19 +65,19 @@ export function SkillsView() {
           {category.skills.map((skill, sIdx) => (
             <div
               key={skill.name}
-              className="rounded-2xl border-2 border-[#2a231c]/80 bg-[#fbf6ea] p-4 shadow-[3px_3px_0px_rgba(42,35,28,0.14)]"
+              className="rounded-2xl border border-white/15 bg-[#120926]/85 p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-[#1d1917]">
+                <h3 className="font-display text-base font-bold text-white">
                   {skill.name}
                 </h3>
-                <span className="font-mono text-xs font-semibold text-amber-800">
+                <span className="font-mono text-xs font-semibold text-[#00f0ff]">
                   LV {skill.level}/10
                 </span>
               </div>
 
               {skill.note && (
-                <p className="mt-0.5 text-xs text-[#645441]">{skill.note}</p>
+                <p className="mt-0.5 text-xs text-slate-300/85">{skill.note}</p>
               )}
 
               <div
@@ -98,10 +96,12 @@ export function SkillsView() {
                         duration: 0.22,
                         ease: "easeOut",
                       }}
-                      className={`h-3 flex-1 rounded-sm border origin-bottom ${
+                      className={`h-3 flex-1 rounded-sm origin-bottom ${
                         filled
-                          ? "border-[#1d1917] bg-gradient-to-b from-amber-300 to-amber-600"
-                          : "border-[#3c332a]/25 bg-[#e6d9c2]"
+                          ? i < 5
+                            ? "bg-gradient-to-b from-[#ff77e5] to-[#ff4fd8] shadow-[0_0_8px_rgba(255,79,216,0.45)]"
+                            : "bg-gradient-to-b from-[#67e8f9] to-[#00f0ff] shadow-[0_0_8px_rgba(0,240,255,0.4)]"
+                          : "bg-white/10"
                       }`}
                     />
                   );
@@ -111,11 +111,6 @@ export function SkillsView() {
           ))}
         </motion.div>
       </AnimatePresence>
-
-      <p className="text-xs text-[#6a5a47]">
-        Skill ratings reflect current comfort from coursework, competitions, and
-        from-scratch projects—easy to tune as new tools join the arsenal.
-      </p>
     </div>
   );
 }

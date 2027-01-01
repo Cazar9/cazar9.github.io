@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { portfolio, type SecretId } from "@/data/portfolio";
 
-const STORAGE_KEY = "bonfire_secrets_v1";
-const KEY_FOUND_KEY = "bonfire_key_found_v1";
-const CHEST_OPEN_KEY = "bonfire_chest_unlocked_v1";
+const STORAGE_KEY = "vice86_secrets_v1";
+const KEY_FOUND_KEY = "vice86_keycard_v1";
+const DRAWER_OPEN_KEY = "vice86_drawer_v1";
 
 const KONAMI_SEQUENCE = [
   "ArrowUp",
@@ -24,17 +24,16 @@ export interface SecretToast {
   id: number;
   title: string;
   subtitle: string;
-  accent: "amber" | "elf" | "gold";
+  accent: "pink" | "cyan" | "gold";
 }
 
 export function useSecrets() {
   const [discovered, setDiscovered] = useState<SecretId[]>([]);
-  const [hasKey, setHasKey] = useState(false);
-  const [chestUnlocked, setChestUnlocked] = useState(false);
-  const [astralAura, setAstralAura] = useState(false);
+  const [hasKeycard, setHasKeycard] = useState(false);
+  const [drawerUnlocked, setDrawerUnlocked] = useState(false);
+  const [turboNeon, setTurboNeon] = useState(false);
   const [toast, setToast] = useState<SecretToast | null>(null);
 
-  // Hydrate persisted progress after mount (prevents SSR mismatch)
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
@@ -46,10 +45,10 @@ export function useSecrets() {
           }
         }
         if (window.localStorage.getItem(KEY_FOUND_KEY) === "1") {
-          setHasKey(true);
+          setHasKeycard(true);
         }
-        if (window.localStorage.getItem(CHEST_OPEN_KEY) === "1") {
-          setChestUnlocked(true);
+        if (window.localStorage.getItem(DRAWER_OPEN_KEY) === "1") {
+          setDrawerUnlocked(true);
         }
       } catch {
         // Ignore storage errors in restricted contexts
@@ -62,7 +61,7 @@ export function useSecrets() {
     (
       title: string,
       subtitle: string,
-      accent: SecretToast["accent"] = "amber"
+      accent: SecretToast["accent"] = "pink"
     ) => {
       const id = Date.now();
       setToast({ id, title, subtitle, accent });
@@ -86,15 +85,15 @@ export function useSecrets() {
         const def = portfolio.secrets.find((s) => s.id === secretId);
         if (def) {
           showToast(
-            `Secret Found (${next.length}/${portfolio.secrets.length})`,
+            `Hidden Package ${next.length}/${portfolio.secrets.length}`,
             def.title,
-            secretId === "find_crystal" ||
-            secretId === "poke_puck" ||
-            secretId === "astral_sight"
-              ? "elf"
-              : secretId === "autodiff_forge"
+            secretId === "radio_tune" ||
+              secretId === "sky_cycle" ||
+              secretId === "tape_journey"
+              ? "cyan"
+              : secretId === "secret_tape" || secretId === "autodiff_lab"
                 ? "gold"
-                : "amber"
+                : "pink"
           );
         }
         return next;
@@ -103,31 +102,31 @@ export function useSecrets() {
     [showToast]
   );
 
-  const pickupKey = useCallback(() => {
-    setHasKey(true);
+  const pickupKeycard = useCallback(() => {
+    setHasKeycard(true);
     try {
       window.localStorage.setItem(KEY_FOUND_KEY, "1");
     } catch {
       // Ignore storage errors
     }
     showToast(
-      "Iron Key Acquired",
-      "Try opening the locked travel chest on the right.",
-      "amber"
+      "Room 3C Keycard Acquired",
+      "Unlock the right desk drawer for Hidden Packages.",
+      "pink"
     );
   }, [showToast]);
 
-  const unlockChest = useCallback(() => {
-    setChestUnlocked(true);
+  const unlockDrawer = useCallback(() => {
+    setDrawerUnlocked(true);
     try {
-      window.localStorage.setItem(CHEST_OPEN_KEY, "1");
+      window.localStorage.setItem(DRAWER_OPEN_KEY, "1");
     } catch {
       // Ignore storage errors
     }
-    discoverSecret("unlock_chest");
+    discoverSecret("unlock_drawer");
   }, [discoverSecret]);
 
-  // Konami code easter egg → Astral Gold Aura (no blood/gore, pure golden light)
+  // Konami code easter egg → 1986 Turbo Neon Overdrive
   useEffect(() => {
     let buffer: string[] = [];
     const onKeyDown = (e: KeyboardEvent) => {
@@ -136,16 +135,15 @@ export function useSecrets() {
       if (buffer.length > KONAMI_SEQUENCE.length) {
         buffer = buffer.slice(-KONAMI_SEQUENCE.length);
       }
-      const matched = KONAMI_SEQUENCE.every((k, idx) => buffer[idx] === k);
-      if (matched) {
+      if (KONAMI_SEQUENCE.every((k, idx) => buffer[idx] === k)) {
         buffer = [];
-        setAstralAura((prev) => {
+        setTurboNeon((prev) => {
           const next = !prev;
           showToast(
-            next ? "Astral Gold Aura Activated" : "Astral Gold Aura Dimmed",
+            next ? "Turbo Neon Overdrive" : "Overdrive Off",
             next
-              ? "The camp glows with quiet golden resolve."
-              : "Returned to the twilight bonfire.",
+              ? "Room 3C dialed up to maximum 1986 glow."
+              : "Back to standard Ocean View neon.",
             "gold"
           );
           return next;
@@ -158,27 +156,27 @@ export function useSecrets() {
 
   const resetProgress = useCallback(() => {
     setDiscovered([]);
-    setHasKey(false);
-    setChestUnlocked(false);
+    setHasKeycard(false);
+    setDrawerUnlocked(false);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
       window.localStorage.removeItem(KEY_FOUND_KEY);
-      window.localStorage.removeItem(CHEST_OPEN_KEY);
+      window.localStorage.removeItem(DRAWER_OPEN_KEY);
     } catch {
       // Ignore storage errors
     }
-    showToast("Log Reset", "All camp secrets are hidden again.", "amber");
+    showToast("Checklist Reset", "All hidden packages are reset.", "cyan");
   }, [showToast]);
 
   return {
     discovered,
-    hasKey,
-    chestUnlocked,
-    astralAura,
+    hasKeycard,
+    drawerUnlocked,
+    turboNeon,
     toast,
     discoverSecret,
-    pickupKey,
-    unlockChest,
+    pickupKeycard,
+    unlockDrawer,
     showToast,
     resetProgress,
   };

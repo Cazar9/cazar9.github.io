@@ -8,20 +8,22 @@ export type SectionId =
   | "memory";
 
 export type SecretId =
-  | "inspect_sword"
-  | "inspect_banner"
-  | "inspect_gauntlet"
-  | "inspect_cloak"
-  | "inspect_scroll"
-  | "inspect_horn"
-  | "stoke_fire"
-  | "cycle_sky"
-  | "poke_puck"
-  | "play_lute"
-  | "unlock_chest"
-  | "find_crystal"
-  | "astral_sight"
-  | "autodiff_forge";
+  | "tape_projects"
+  | "tape_journey"
+  | "tape_skills"
+  | "tape_about"
+  | "tape_education"
+  | "tape_contact"
+  | "radio_tune"
+  | "sky_cycle"
+  | "blinds_toggle"
+  | "neon_sign"
+  | "desk_lamp"
+  | "unlock_drawer"
+  | "secret_tape"
+  | "autodiff_lab";
+
+export type RadioStationId = "off" | "wave" | "flash" | "emotion";
 
 export interface ProjectItem {
   id: string;
@@ -34,8 +36,7 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  /** Optional category emblem shown in the Armory grid */
-  emblem: "sword" | "vision" | "nlp" | "spark";
+  emblem: "cpu" | "vision" | "nlp" | "spark";
 }
 
 export interface JourneyNode {
@@ -51,7 +52,6 @@ export interface JourneyNode {
 
 export interface SkillItem {
   name: string;
-  /** 1 to 10 forged mastery bar */
   level: number;
   note?: string;
 }
@@ -93,11 +93,11 @@ export interface HobbyCard {
   label: string;
   description: string;
   icon:
-    | "sword"
-    | "anvil"
+    | "gamepad"
+    | "cpu"
     | "key"
     | "orbit"
-    | "flame"
+    | "sun"
     | "compass"
     | "terminal"
     | "music";
@@ -116,9 +116,7 @@ export interface PortfolioData {
     location: string;
     email: string;
     linkedin: string;
-    /** Add your GitHub profile URL here when ready (e.g., "https://github.com/username") */
     github: string;
-    /** Optional hosted PDF resume path (e.g., "/cv/taha-utkan-ozbay.pdf") */
     cvUrl: string;
     tagline: string;
   };
@@ -137,16 +135,13 @@ export interface PortfolioData {
   education: EducationItem[];
   honours: HonourItem[];
   languages: LanguageItem[];
-  /** 8 starter pairs for the secret Astral Memory mini-game — swap these anytime! */
   hobbies: HobbyCard[];
-  /** 12 interactive secrets tracked in the Struggler's Log */
   secrets: SecretDefinition[];
 }
 
 /**
- * Single source of truth for both the interactive Bonfire of Dreams diorama
- * and the recruiter-friendly Quick Dossier (CV) view.
- * Update or expand any array below as new projects, roles, and links arrive.
+ * Single source of truth for the Ocean View '86 portfolio
+ * and the printable Quick CV view.
  */
 export const portfolio: PortfolioData = {
   identity: {
@@ -156,13 +151,13 @@ export const portfolio: PortfolioData = {
     email: "cazar3414@gmail.com",
     linkedin: "https://linkedin.com/in/taha-utkan-ozbay",
     github: "https://github.com/Cazar9",
-    cvUrl: "", // Optional: place a PDF in public/ and set "/your-cv.pdf" here
+    cvUrl: "",
     tagline:
       "Second-year Computer Engineering student building ML systems from first principles.",
   },
 
   about: {
-    classTitle: "ML & Systems Struggler",
+    classTitle: "ML & Systems Builder",
     university: "Gebze Technical University (Year 2)",
     summary:
       "Second-year Computer Engineering student at Gebze Technical University (100% English instruction). Research interests: mathematical foundations of intelligence, representation learning, mechanistic interpretability, world models and joint-embedding predictive architectures (JEPA), computer vision and natural language processing.",
@@ -196,16 +191,16 @@ export const portfolio: PortfolioData = {
     ],
     storyPages: [
       {
-        speaker: "Taha",
-        text: "Welcome to the campfire. I'm a second-year Computer Engineering student at Gebze Technical University, studying in English and chasing how intelligent systems actually work underneath the abstractions.",
+        speaker: "TAHA · ROOM 3C",
+        text: "Welcome to Ocean View '86. I'm a second-year Computer Engineering student at Gebze Technical University, studying in English and obsessed with how intelligent systems actually work beneath the surface.",
       },
       {
-        speaker: "Taha",
-        text: "Before reaching for big frameworks, I like forging the pieces myself—right now I'm writing a reverse-mode automatic differentiation engine and neural network library from scratch in modern C++.",
+        speaker: "TAHA · ROOM 3C",
+        text: "Before reaching for massive frameworks, I like building the core engine myself—right now I'm writing a reverse-mode automatic differentiation engine and neural network library from scratch in modern C++.",
       },
       {
-        speaker: "Taha",
-        text: "Long term, my compass points toward the mathematical foundations of intelligence: representation learning, mechanistic interpretability, and world models built around JEPA architectures.",
+        speaker: "TAHA · ROOM 3C",
+        text: "Long term, my dial is tuned to the mathematical foundations of intelligence: representation learning, mechanistic interpretability, and world models powered by JEPA architectures.",
       },
     ],
   },
@@ -224,9 +219,7 @@ export const portfolio: PortfolioData = {
       ],
       tags: ["C++", "Autodiff", "Backprop", "Systems", "From Scratch"],
       featured: true,
-      emblem: "sword",
-      // githubUrl: "", // Add repo URL when ready
-      // liveUrl: "",   // Add demo/writeup URL when ready
+      emblem: "cpu",
     },
     {
       id: "mammography-cv",
@@ -241,7 +234,6 @@ export const portfolio: PortfolioData = {
       ],
       tags: ["PyTorch", "OpenCV", "Computer Vision", "Medical AI", "TEKNOFEST"],
       emblem: "vision",
-      // githubUrl: "",
     },
     {
       id: "turkish-nlp",
@@ -255,7 +247,6 @@ export const portfolio: PortfolioData = {
       ],
       tags: ["Python", "NLP", "Turkish Morphology", "PyTorch", "TEKNOFEST"],
       emblem: "nlp",
-      // githubUrl: "",
     },
   ],
 
@@ -465,16 +456,16 @@ export const portfolio: PortfolioData = {
 
   hobbies: [
     {
-      id: "berserk",
-      label: "Berserk & Dark Fantasy",
-      description: "Quiet campfires, heavy ink, and stories about perseverance.",
-      icon: "sword",
+      id: "retro-ui",
+      label: "Interactive Worlds & Retro UI",
+      description: "Neon CRT glow, tactile VHS decks, and playful interfaces.",
+      icon: "gamepad",
     },
     {
       id: "from-scratch",
       label: "Building From Scratch",
       description: "Writing autodiff and networks in C++ to feel every gear turn.",
-      icon: "anvil",
+      icon: "cpu",
     },
     {
       id: "ctf",
@@ -489,10 +480,10 @@ export const portfolio: PortfolioData = {
       icon: "orbit",
     },
     {
-      id: "campfire-code",
+      id: "miami-dusk",
       label: "Late-Night Coding",
-      description: "Calm twilight sessions with warm lights and clean code.",
-      icon: "flame",
+      description: "Synthwave playlists, neon glow, and deep focus sessions.",
+      icon: "sun",
     },
     {
       id: "math",
@@ -507,102 +498,115 @@ export const portfolio: PortfolioData = {
       icon: "terminal",
     },
     {
-      id: "soundtracks",
-      label: "Quiet Soundtracks",
-      description: "Melancholic acoustic & ambient themes for deep focus.",
+      id: "synthwave",
+      label: "80s Synth & Soundtracks",
+      description: "Analog arpeggios, electric pianos, and Wave 103 vibes.",
       icon: "music",
     },
   ],
 
   secrets: [
     {
-      id: "inspect_sword",
-      title: "Draw the Dragon Slayer",
-      hint: "Inspect the massive iron greatsword planted beside the fire.",
+      id: "tape_projects",
+      title: "Tape 01: Projects",
+      hint: "Insert the magenta PROJECTS VHS tape from the top wall shelf.",
     },
     {
-      id: "inspect_banner",
-      title: "Raise the Hawk Banner",
-      hint: "Check the weathered banner fluttering on the left pole.",
+      id: "tape_journey",
+      title: "Tape 02: Journey",
+      hint: "Insert the cyan JOURNEY VHS tape from the top wall shelf.",
     },
     {
-      id: "inspect_gauntlet",
-      title: "Examine the Iron Gauntlet",
-      hint: "Click the articulated gauntlet resting on the stone.",
+      id: "tape_skills",
+      title: "Tape 03: Skills",
+      hint: "Insert the tangerine SKILLS VHS tape from the wall shelf.",
     },
     {
-      id: "inspect_cloak",
-      title: "Search the Travel Cloak",
-      hint: "Inspect the folded cloak and satchel draped on the log.",
+      id: "tape_about",
+      title: "Tape 04: About Me",
+      hint: "Insert the violet ABOUT VHS tape from the wall shelf.",
     },
     {
-      id: "inspect_scroll",
-      title: "Unseal the Elf-Dust Scroll",
-      hint: "Click the glowing scroll case tucked near the stones.",
+      id: "tape_education",
+      title: "Tape 05: Chronicles",
+      hint: "Load the teal CHRONICLES tape from the desk rack.",
     },
     {
-      id: "inspect_horn",
-      title: "Sound the Signal Horn",
-      hint: "Check the messenger horn and hawk perch on the right.",
+      id: "tape_contact",
+      title: "Tape 06: Hotline",
+      hint: "Load the gold HOTLINE tape from the desk rack.",
     },
     {
-      id: "stoke_fire",
-      title: "Tend the Bonfire of Dreams",
-      hint: "Click the campfire itself to stoke or dim its flames.",
+      id: "radio_tune",
+      title: "Tune Vice FM",
+      hint: "Click the silver boombox on the left side of the desk.",
     },
     {
-      id: "cycle_sky",
-      title: "Witness the Turning Sky",
-      hint: "Click the moon or sky above the ridge to change the hour.",
+      id: "sky_cycle",
+      title: "Ocean Drive Skyline",
+      hint: "Click the sunset sky through the hotel window to shift the hour.",
     },
     {
-      id: "poke_puck",
-      title: "Greet Puck",
-      hint: "Tap the fluttering blue elf spirit near the firelight.",
+      id: "blinds_toggle",
+      title: "Tilt the Venetian Blinds",
+      hint: "Pull the blind cord beside the Ocean Beach window.",
     },
     {
-      id: "play_lute",
-      title: "Play the Camp Lute",
-      hint: "Click the lute leaning against the stump on the left.",
+      id: "neon_sign",
+      title: "Flip the Ocean View Neon",
+      hint: "Click the glowing Ocean View '86 neon sign on the wall.",
     },
     {
-      id: "unlock_chest",
-      title: "Open the Struggler's Chest",
-      hint: "Find the hidden iron key among the mossy stones, then open the chest.",
+      id: "desk_lamp",
+      title: "Art-Deco Desk Lamp",
+      hint: "Click the glowing desk lamp on the right.",
     },
     {
-      id: "find_crystal",
-      title: "Discover the Elf Crystal",
-      hint: "Spot the faint cyan sparkle tucked by the left pine roots.",
+      id: "unlock_drawer",
+      title: "Unlock Room 3C Drawer",
+      hint: "Grab the hidden pink 3C keycard by the palm pot, then open the right drawer.",
     },
     {
-      id: "astral_sight",
-      title: "Enter Astral Sight",
-      hint: "Toggle Astral Sight in the top bar (or press Tab) to see the hidden computation graph.",
+      id: "secret_tape",
+      title: "The Gold Bonus Tape",
+      hint: "Open the sparkling left desk drawer to find a hidden 3D memory game.",
     },
     {
-      id: "autodiff_forge",
-      title: "Run the Autodiff Forge",
-      hint: "Open The Armory → C++ Autodiff Engine → run a backward pass in the interactive graph.",
+      id: "autodiff_lab",
+      title: "CRT Autodiff Oscilloscope",
+      hint: "Open Tape 01 (Projects) → C++ Autodiff Engine → CRT Autodiff Lab and run a pass.",
     },
   ],
 };
 
-/**
- * Shared focal coordinates in the 1440×820 camp diorama SVG space
- * driving both the cinematic camera zoom and Puck's spring-flight targeting.
- */
-export const PROP_FOCUS: Record<
-  SectionId,
-  { x: number; y: number; puckX: number; puckY: number; scale: number }
+export const RADIO_STATIONS: Record<
+  RadioStationId,
+  { name: string; freq: string; vibe: string; color: string }
 > = {
-  projects: { x: 618, y: 400, puckX: 705, puckY: 300, scale: 1.42 },
-  journey: { x: 248, y: 380, puckX: 345, puckY: 315, scale: 1.44 },
-  skills: { x: 868, y: 615, puckX: 935, puckY: 505, scale: 1.46 },
-  about: { x: 495, y: 560, puckX: 430, puckY: 455, scale: 1.45 },
-  education: { x: 982, y: 590, puckX: 1055, puckY: 478, scale: 1.46 },
-  contact: { x: 1126, y: 445, puckX: 1045, puckY: 350, scale: 1.44 },
-  memory: { x: 135, y: 515, puckX: 225, puckY: 440, scale: 1.5 },
+  off: {
+    name: "RADIO OFF",
+    freq: "--.-",
+    vibe: "Silent Ocean Breeze",
+    color: "#94a3b8",
+  },
+  wave: {
+    name: "WAVE 103",
+    freq: "103.1 FM",
+    vibe: "New Wave Arpeggios",
+    color: "#00f0ff",
+  },
+  flash: {
+    name: "FLASH FM",
+    freq: "96.5 FM",
+    vibe: "80s Neon Pulse",
+    color: "#ff4fd8",
+  },
+  emotion: {
+    name: "EMOTION 98.3",
+    freq: "98.3 FM",
+    vibe: "Midnight Slow Synth",
+    color: "#ffd166",
+  },
 };
 
 export const SECTION_ORDER: SectionId[] = [
@@ -614,50 +618,84 @@ export const SECTION_ORDER: SectionId[] = [
   "contact",
 ];
 
-export const SECTION_META: Record<
+export const TAPE_META: Record<
   SectionId,
-  { title: string; gear: string; subtitle: string; secretId?: SecretId }
+  {
+    tape: string;
+    title: string;
+    label: string;
+    subtitle: string;
+    color: string;
+    secretId: SecretId;
+  }
 > = {
   projects: {
-    title: "The Armory",
-    gear: "Dragon Slayer",
-    subtitle: "Projects forged from first principles",
-    secretId: "inspect_sword",
+    tape: "01",
+    title: "Projects",
+    label: "PROJECTS",
+    subtitle: "Systems & ML builds forged from scratch",
+    color: "#ff4fd8",
+    secretId: "tape_projects",
   },
   journey: {
-    title: "The Journey",
-    gear: "Hawk Banner",
-    subtitle: "Milestones along the trail",
-    secretId: "inspect_banner",
+    tape: "02",
+    title: "Journey",
+    label: "JOURNEY",
+    subtitle: "Vice City route map & milestones",
+    color: "#00f0ff",
+    secretId: "tape_journey",
   },
   skills: {
-    title: "Arsenal",
-    gear: "Iron Gauntlet",
-    subtitle: "Languages, ML stack, tools & research focus",
-    secretId: "inspect_gauntlet",
+    tape: "03",
+    title: "Skills",
+    label: "SKILLS",
+    subtitle: "Stats across languages, ML, tools & research",
+    color: "#ff8c42",
+    secretId: "tape_skills",
   },
   about: {
-    title: "The Struggler",
-    gear: "Cloak & Pack",
-    subtitle: "Character sheet, interests & story",
-    secretId: "inspect_cloak",
+    tape: "04",
+    title: "About",
+    label: "ABOUT ME",
+    subtitle: "Player profile, bio & research focus",
+    color: "#c084fc",
+    secretId: "tape_about",
   },
   education: {
-    title: "Chronicles",
-    gear: "Elf-Dust Scroll",
-    subtitle: "Education, honours & languages",
-    secretId: "inspect_scroll",
+    tape: "05",
+    title: "Education",
+    label: "CHRONICLES",
+    subtitle: "GTU degree, coursework, honours & languages",
+    color: "#2dd4bf",
+    secretId: "tape_education",
   },
   contact: {
-    title: "Send a Signal",
-    gear: "Signal Horn",
-    subtitle: "Reach out across the realm",
-    secretId: "inspect_horn",
+    tape: "06",
+    title: "Contact",
+    label: "HOTLINE",
+    subtitle: "Email, LinkedIn & GitHub pager",
+    color: "#ffd166",
+    secretId: "tape_contact",
   },
   memory: {
-    title: "Astral Memory",
-    gear: "Elf Crystal",
-    subtitle: "Secret camp game — match 8 pairs to unlock hobbies",
-    secretId: "find_crystal",
+    tape: "GOLD",
+    title: "Bonus Tape",
+    label: "NEON MATCH",
+    subtitle: "Secret 1986 memory deck — pair 8 synth cards",
+    color: "#facc15",
+    secretId: "secret_tape",
   },
+};
+
+export const TAPE_FOCUS: Record<
+  SectionId,
+  { x: number; y: number; scale: number }
+> = {
+  projects: { x: 720, y: 465, scale: 1.38 },
+  journey: { x: 720, y: 465, scale: 1.38 },
+  skills: { x: 720, y: 465, scale: 1.38 },
+  about: { x: 720, y: 465, scale: 1.38 },
+  education: { x: 720, y: 465, scale: 1.38 },
+  contact: { x: 720, y: 465, scale: 1.38 },
+  memory: { x: 720, y: 465, scale: 1.42 },
 };
