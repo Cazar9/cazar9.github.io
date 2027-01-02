@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { LatentFieldCanvas } from "./LatentFieldCanvas";
+import { DecoderComparison } from "./DecoderComparison";
 import { AutodiffLab } from "./AutodiffLab";
 import { QuickDossierModal } from "./modals/QuickDossierModal";
 
@@ -31,6 +31,15 @@ export function PortfolioPage() {
     skillGroups,
     languages,
   } = portfolio;
+
+  useEffect(() => {
+    if (!figureOpen) return;
+    const closeFigure = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFigureOpen(false);
+    };
+    window.addEventListener("keydown", closeFigure);
+    return () => window.removeEventListener("keydown", closeFigure);
+  }, [figureOpen]);
 
   const copyEmail = async () => {
     try {
@@ -63,7 +72,7 @@ export function PortfolioPage() {
               href="#work"
               className="hidden text-xs font-medium text-[#8b8d97] transition hover:text-white sm:inline"
             >
-              Work
+              Research
             </a>
             <a
               href="#autodiff-lab"
@@ -93,17 +102,23 @@ export function PortfolioPage() {
             </button>
           </nav>
         </div>
+        <nav aria-label="Mobile sections" className="flex justify-between border-t border-white/10 px-5 text-xs font-medium text-zinc-300 sm:hidden">
+          <a className="py-3.5" href="#work">Research</a>
+          <a className="py-3.5" href="#autodiff-lab">Autodiff Lab</a>
+          <a className="py-3.5" href="#background">Background</a>
+          <a className="py-3.5" href="#contact">Contact</a>
+        </nav>
       </header>
 
       <main id="top" className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* HERO — Asymmetric Swiss Editorial Grid */}
-        <section className="grid gap-10 border-b border-white/10 py-14 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-7">
+        <section className="grid gap-10 border-b border-white/10 py-8 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#8b8d97]">
               {identity.affiliation} · {identity.location}
             </p>
 
-            <h1 className="mt-4 font-display text-[clamp(3.6rem,9.5vw,7.4rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.01em] text-white">
+            <h1 className="mt-4 font-display text-[clamp(3.25rem,8.6vw,6.8rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.01em] text-white">
               <span className="block">Taha Utkan</span>
               <span className="mt-2 block text-[#eaff00]">Özbay</span>
             </h1>
@@ -112,59 +127,25 @@ export function PortfolioPage() {
               {identity.bio}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={identity.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-white transition hover:border-[#eaff00] hover:text-[#eaff00]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+            <div className="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs font-semibold">
+              <a href="#jepa" className="inline-flex items-center gap-2 bg-[#eaff00] px-4 py-3.5 text-[#09090b] transition hover:bg-white">
+                Explore the study <ArrowDownRight size={16} />
               </a>
-              <a
-                href={identity.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-white transition hover:border-[#eaff00] hover:text-[#eaff00]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+              <a href="#autodiff-lab" className="inline-flex items-center gap-1 py-3 text-white hover:text-[#eaff00]">
+                Try Autodiff Lab <ArrowDownRight size={16} />
               </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#111114] px-4 py-2.5 font-mono text-xs font-medium text-[#e4e4e7] transition hover:border-white/40 cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#eaff00]" />
-                    <span className="text-[#eaff00]">Copied {identity.email}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 text-[#8b8d97]" />
-                    <span>{identity.email}</span>
-                  </>
-                )}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 font-mono text-xs text-zinc-300">
+              <a href={identity.github} className="inline-flex items-center gap-1 py-2 hover:text-white">GitHub <ArrowUpRight size={14} /></a>
+              <a href={identity.linkedin} className="inline-flex items-center gap-1 py-2 hover:text-white">LinkedIn <ArrowUpRight size={14} /></a>
+              <button type="button" onClick={copyEmail} className="inline-flex cursor-pointer items-center gap-2 py-2 hover:text-white">
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                {copied ? "Email copied" : identity.email}
               </button>
             </div>
           </div>
-
-          {/* Interactive 2D Latent Manifold Specimen */}
-          <div className="lg:col-span-5">
-            <div className="border border-white/10 bg-[#111114]">
-              <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2 font-mono text-[11px] text-[#8b8d97]">
-                <span>latent_probe.2d</span>
-                <span className="text-[#eaff00]">interactive</span>
-              </div>
-              <div className="h-[250px] sm:h-[290px]">
-                <LatentFieldCanvas />
-              </div>
-              <div className="border-t border-white/10 px-3.5 py-2 font-mono text-[10px] text-[#8b8d97]">
-                Move cursor across the plane to perturb local embedding neighborhoods.
-              </div>
-            </div>
+          <div className="lg:col-span-6">
+            <DecoderComparison />
           </div>
         </section>
 
@@ -191,7 +172,7 @@ export function PortfolioPage() {
           </div>
 
           {/* Featured Case Study: JEPA Diffusion Microscope */}
-          <article className="border border-white/12 bg-[#111114]">
+          <article id="jepa" className="scroll-mt-28 border border-white/12 bg-[#111114]">
             <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
               <div className="flex flex-col justify-between lg:col-span-7">
                 <div>
@@ -210,6 +191,10 @@ export function PortfolioPage() {
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-[#a1a1aa]">
                     {featuredStudy.finding}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8]">
+                    These results tell us what this decoder could recover. A different decoder might recover other details.
+                    My next test would repeat the grid experiment across seeds.
                   </p>
                 </div>
 
@@ -244,15 +229,22 @@ export function PortfolioPage() {
                   ))}
                 </div>
 
+                <p className="text-xs leading-relaxed text-zinc-400">
+                  37 breeds · 128 held-out pets · 8 reconstructions per pet · Guidance 2.0
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={featuredStudy.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-fit items-center gap-1.5 bg-[#eaff00] px-4 py-2 font-mono text-xs font-semibold text-[#09090b] transition hover:bg-white"
                 >
-                  <span>Read Study & Code</span>
+                  <span>Study & code</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
+                <a href={`${featuredStudy.repoUrl}/blob/main/results/breed_eval.csv`} className="font-mono text-xs text-white underline underline-offset-4">Results CSV</a>
+                <a href={`${featuredStudy.repoUrl}/blob/main/PLAN.md`} className="font-mono text-xs text-white underline underline-offset-4">Study plan</a>
+                </div>
               </div>
             </div>
 
@@ -331,6 +323,11 @@ export function PortfolioPage() {
                         </span>
                       ))}
                     </div>
+                    {p.repoUrl && (
+                      <a href={p.repoUrl} className="inline-flex items-center gap-1 font-mono text-xs text-white hover:underline">
+                        C++ source & tests <ArrowUpRight size={14} />
+                      </a>
+                    )}
                     {p.interactiveAnchor && (
                       <a
                         href={p.interactiveAnchor}
@@ -362,9 +359,9 @@ export function PortfolioPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#a1a1aa] lg:col-span-5">
-              A minimal live counterpart to my from-scratch C++ autodiff engine.
-              Adjust the inputs, run a forward/backward wave, or step gradient
-              descent to watch exact chain-rule derivatives reduce the loss.
+              Follow one neuron from input to loss, then trace its gradients back.
+              The browser computes the derivatives in TypeScript. Compare them with the{" "}
+              <a href="/work/autodiff/scalar.cpp" download className="text-white underline underline-offset-4">C++ example ↓</a>.
             </p>
           </div>
 
@@ -536,8 +533,8 @@ export function PortfolioPage() {
                 Open to Research & Engineering Conversations
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#a1a1aa]">
-                Always glad to talk about representation learning, world models,
-                low-level ML systems in C++, or summer internship opportunities.
+                I’m looking for student research opportunities in representation
+                learning, world models and ML systems. I’d love to hear about your lab’s work.
               </p>
             </div>
 
@@ -617,6 +614,7 @@ export function PortfolioPage() {
                 </p>
                 <button
                   type="button"
+                  autoFocus
                   onClick={() => setFigureOpen(false)}
                   aria-label="Close figure lightbox"
                   className="flex h-8 w-8 items-center justify-center border border-white/15 text-[#8b8d97] transition hover:text-white cursor-pointer"
@@ -629,7 +627,7 @@ export function PortfolioPage() {
                 <img
                   src={featuredStudy.figureUrl}
                   alt={featuredStudy.figureCaption}
-                  className="block w-full"
+                  className="block w-full min-w-[960px]"
                 />
               </div>
               <p className="mt-3 text-xs leading-relaxed text-[#a1a1aa]">

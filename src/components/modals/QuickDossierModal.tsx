@@ -81,7 +81,7 @@ export function QuickDossierModal({ open, onClose }: QuickDossierModalProps) {
                   {identity.role} · {identity.affiliation}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700">
-                  <span>{identity.location}</span>
+                  <a href="https://cazar9.github.io/" className="underline">cazar9.github.io</a>
                   <a
                     href={`mailto:${identity.email}`}
                     className="underline decoration-slate-400 hover:text-slate-950"
@@ -109,7 +109,7 @@ export function QuickDossierModal({ open, onClose }: QuickDossierModalProps) {
                 </div>
               </header>
 
-              <section className="mt-5">
+              <section className="mt-5 print:hidden">
                 <h2 className="border-b border-slate-300 pb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">
                   Summary
                 </h2>
@@ -146,10 +146,7 @@ export function QuickDossierModal({ open, onClose }: QuickDossierModalProps) {
                     In Progress (Fall 2026):{" "}
                     {education.inProgressCoursework.join(", ")}
                   </li>
-                  <li>
-                    Planned (Spring 2027):{" "}
-                    {education.plannedCoursework.join(", ")}
-                  </li>
+
                 </ul>
               </section>
 
@@ -161,21 +158,22 @@ export function QuickDossierModal({ open, onClose }: QuickDossierModalProps) {
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="text-sm font-bold text-slate-950">
-                        {featuredStudy.title}: {featuredStudy.subtitle}
+                        <a className="underline" href={featuredStudy.repoUrl}>{featuredStudy.title}</a> · I-JEPA vs MAE
                       </h3>
                       <span className="font-mono text-[11px] text-slate-600">
                         {featuredStudy.timeframe}
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-slate-800">
-                      {featuredStudy.summary} {featuredStudy.finding}
+                      {featuredStudy.summary} I-JEPA led on reconstructed breed accuracy with global features
+                      (18.46% vs 16.41%, three seeds). MAE led with a 4 × 4 grid (64.75% vs 54.00%, one seed).
                     </p>
                   </div>
                   {projects.map((p) => (
                     <div key={p.id}>
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="text-sm font-bold text-slate-950">
-                          {p.title}
+                          {p.repoUrl ? <a className="underline" href={p.repoUrl}>{p.title}</a> : p.title}
                         </h3>
                         <span className="font-mono text-[11px] text-slate-600">
                           {p.timeframe}

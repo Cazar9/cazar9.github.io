@@ -10,17 +10,14 @@ function fmt(n: number): string {
   return s === "-0.00" ? "0.00" : s;
 }
 
-/**
- * Interactive reverse-mode automatic differentiation sandbox tied directly to
- * Taha's C++ autodiff engine: live forward values, exact analytical gradients,
- * and a live loss convergence sparkline across gradient descent steps.
- */
+// Analytical TypeScript counterpart to the scalar C++ example.
 export function AutodiffLab() {
   const [x, setX] = useState(1.2);
   const [w, setW] = useState(0.5);
   const [b, setB] = useState(-0.2);
   const [target, setTarget] = useState(0.85);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [steps, setSteps] = useState(0);
   const [history, setHistory] = useState<number[]>(() => {
     const y0 = Math.tanh(0.5 * 1.2 - 0.2);
     return [0.5 * (y0 - 0.85) * (y0 - 0.85)];
@@ -56,12 +53,14 @@ export function AutodiffLab() {
     const nextLoss = 0.5 * (nextY - target) * (nextY - target);
     setW(nextW);
     setB(nextB);
+    setSteps((n) => n + 1);
     setHistory((prev) => [...prev.slice(-19), nextLoss]);
     setPhase("backward");
     window.setTimeout(() => setPhase("idle"), 480);
   };
 
   const reset = () => {
+    setSteps(0);
     setX(1.2);
     setW(0.5);
     setB(-0.2);
@@ -135,7 +134,7 @@ export function AutodiffLab() {
         {/* Live Loss + Sparkline */}
         <div className="flex items-center gap-4 font-mono text-xs">
           <div className="text-right">
-            <span className="text-[#8b8d97]">step {history.length - 1}</span>
+            <span className="text-[#8b8d97]">step {steps}</span>
             <span className="mx-2 text-white/20">/</span>
             <span className="text-[#eaff00] font-semibold">
               L = {loss.toFixed(4)}
@@ -309,7 +308,16 @@ export function AutodiffLab() {
               max={ctrl.max}
               step={0.01}
               value={ctrl.val}
-              onChange={(e) => ctrl.set(Number(e.target.value))}
+              onChange={(e) => {
+                const value = Number(e.target.value);
+                ctrl.set(value);
+                const input = ctrl.set === setX ? value : x;
+                const weight = ctrl.set === setW ? value : w;
+                const bias = ctrl.set === setB ? value : b;
+                const t = ctrl.set === setTarget ? value : target;
+                setSteps(0);
+                setHistory([0.5 * (Math.tanh(input * weight + bias) - t) ** 2]);
+              }}
               className="w-full accent-[#eaff00] cursor-pointer"
             />
           </label>

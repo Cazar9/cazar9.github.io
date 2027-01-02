@@ -41,7 +41,31 @@
   background: #3f3f46;
 }
 
-/* Crisp one-page CV printing */
+@media (max-width: 639px) {
+  #top, #work, #background, #contact, #autodiff-lab {
+    scroll-margin-top: 102px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+}
+
+@media print {
+  body:has(.print-dossier-overlay) main { display: none; }
+  body:has(.print-dossier-overlay) > div { min-height: 0; background: white; }
+  .print-dossier-overlay, .print-dossier-card, .print-dossier-card > div:last-child {
+    display: block !important;
+    overflow: visible !important;
+    transform: none !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+  }
+  .print-dossier-card .mt-5 { margin-top: 10px; }
+  .print-dossier-card .space-y-3\.5 > * { margin-block: 5px; }
+  .print-dossier-card .text-xs { font-size: 11px; line-height: 1.32; }
+  .print-dossier-card header { padding-bottom: 8px; }
+}
 @media print {
   body {
     background: #ffffff !important;

@@ -104,38 +104,33 @@ export const portfolio: PortfolioData = {
     githubHandle: "github.com/Cazar9",
     linkedin: "https://linkedin.com/in/taha-utkan-ozbay",
     linkedinHandle: "linkedin.com/in/taha-utkan-ozbay",
-    bio: "Second-year Computer Engineering student at Gebze Technical University (100% English instruction). I build neural network primitives from scratch in modern C++ and run controlled experiments to understand what self-supervised representations keep and discard.",
+    bio: "I’m a second-year Computer Engineering student studying what vision models remember about an image. I also build small C++ experiments to understand how neural networks learn.",
   },
 
   featuredStudy: {
     id: "jepa-diffusion-microscope",
     eyebrow: "Featured Research · 2026",
     title: "JEPA Diffusion Microscope",
-    subtitle: "Auditing What I-JEPA Keeps vs. Discards Relative to MAE",
+    subtitle: "Can you recognize a breed from a reconstructed image?",
     timeframe: "Nov 2026",
     summary:
-      "A controlled, reproducible micro-research study comparing frozen I-JEPA (ViT-H/14) against MAE (ViT-H/14) by decoding their representations through an identical Conditional Rectified Flow (OT-CFM) diffusion model on Oxford-IIIT Pet (64×64).",
+      "I compared two vision models, I-JEPA and MAE, on Oxford-IIIT Pet. I froze both encoders, trained matched flow decoders and used a separate classifier to identify the breed in each reconstruction.",
     finding:
-      "Across its final 8 transformer blocks (L24 → L32), I-JEPA actively compresses effective rank and discards background and high-frequency pixel entropy while sharpening linear breed separability. Testing global vs. 4×4 spatial conditioning exposed a clean double dissociation: I-JEPA wins global semantic decoding, while MAE wins spatial pixel reconstruction.",
+      "I expected I-JEPA to preserve more of the animal’s identity. It led on breed accuracy with a single feature vector, but MAE led in a one-seed pilot using a 4 × 4 grid.",
     figureUrl: "/work/jepa-microscope.png",
     figureCaption:
-      "Visual variance microscope (L32, spatial4, w=2.0): ground truth, pet masks, 4 decoded samples per encoder, and pixel standard-deviation heatmaps showing MAE freezing backgrounds while I-JEPA leaves background and fine texture unconstrained.",
+      "Each row shows a test photo, the pet mask, four reconstructions per model and a heatmap of pixel variation. Brighter regions varied more across samples.",
     repoUrl: "https://github.com/Cazar9/jepa-diffusion-microscope",
     metrics: [
       {
-        value: "92.2% vs 89.8%",
-        label: "37-Breed Linear Probe (L32)",
-        detail: "I-JEPA sharpens semantic separability in its final blocks",
+        value: "18.46% vs 16.41%",
+        label: "Global vector · 3 seeds",
+        detail: "I-JEPA vs MAE · top-1 breed accuracy on reconstructions",
       },
       {
-        value: "716.3 → 615.6",
-        label: "I-JEPA Effective Rank (RankMe)",
-        detail: "Entropy compression between Layer 24 and Layer 32",
-      },
-      {
-        value: "0.963 vs 0.931",
-        label: "Foreground / Background Ratio",
-        detail: "Higher pet-to-background selectivity (R_fg / R_bg at w=2.0)",
+        value: "54.00% vs 64.75%",
+        label: "4 × 4 grid · 1 seed",
+        detail: "I-JEPA vs MAE · same classifier and guidance scale",
       },
     ],
     tags: [
@@ -152,22 +147,23 @@ export const portfolio: PortfolioData = {
     {
       id: "cpp-autodiff",
       index: "01",
-      title: "C++ Automatic Differentiation Engine & Neural Network Framework",
+      title: "Reverse-mode autodiff in C++",
       timeframe: "2026 – Present",
-      role: "Independent Systems Project",
+      role: "Systems project · In progress",
       summary:
-        "Scalar and tensor reverse-mode automatic differentiation engine and multi-layer perceptron written from scratch in modern C++, with zero external ML libraries.",
+        "How does a change in one weight affect the loss? This scalar C++ example builds a computation graph and propagates gradients through it without an ML library.",
       highlights: [
-        "Dynamic computation-graph tracking and topological reverse-mode backpropagation kernels in C++.",
-        "Gradient-based optimizers built from first principles to inspect memory layout and training mechanics directly.",
+        "The C++ example checks gradients against finite differences, including a case where two paths share the same input.",
+        "A separate browser demo shows each derivative and lets you step through gradient descent.",
       ],
       tags: ["C++", "Reverse-Mode Autodiff", "Backpropagation", "From Scratch"],
+      repoUrl: "https://github.com/Cazar9/cazar9.github.io/tree/master/public/work/autodiff",
       interactiveAnchor: "#autodiff-lab",
     },
     {
       id: "mammography-cv",
       index: "02",
-      title: "Medical Imaging Computer Vision Pipeline (Mammography Detection)",
+      title: "Mammography lesion detection",
       timeframe: "2024",
       role: "Team Lead & ML Developer · TEKNOFEST National Finalist",
       summary:
@@ -181,7 +177,7 @@ export const portfolio: PortfolioData = {
     {
       id: "turkish-nlp",
       index: "03",
-      title: "Turkish Natural Language Processing System",
+      title: "Turkish natural language processing",
       timeframe: "2024",
       role: "ML Developer · TEKNOFEST National Finalist",
       summary:
